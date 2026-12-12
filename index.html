@@ -86,15 +86,15 @@
       <div class="flex items-center gap-3">
         <span class="h-2 w-2 rounded-full bg-champagne"></span>
         <span class="text-xs font-semibold tracking-[0.2em] uppercase text-champagne">Mode Édition Atelier</span>
-        <span class="hidden xl:inline text-xs text-muted">Cliquez sur n'importe quel texte ou tarif pour le modifier.</span>
+        <span class="hidden xl:inline text-xs text-muted">Notifications e-mail Web3Forms actives.</span>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <button onclick="openLeadsModal()" class="px-3.5 py-1.5 rounded-lg bg-graphite hover:bg-white/10 border border-white/15 text-aluminum text-xs font-medium transition flex items-center gap-2">
-          <span>Demandes reçues</span>
+          <span>Demandes locales</span>
           <span id="leads-badge" class="px-1.5 py-0.5 rounded bg-champagne text-obsidian text-[10px] font-bold">0</span>
         </button>
-        <button onclick="openPinSettingsModal()" class="px-3 py-1.5 rounded-lg bg-graphite hover:bg-white/10 border border-white/15 text-aluminum text-xs font-medium transition">
-          Code PIN
+        <button onclick="openAdminSettingsModal()" class="px-3 py-1.5 rounded-lg bg-graphite hover:bg-white/10 border border-white/15 text-aluminum text-xs font-medium transition">
+          PIN &amp; E-mail
         </button>
         <button onclick="saveAllEdits()" class="px-3.5 py-1.5 rounded-lg bg-champagne hover:bg-champagneLight text-obsidian text-xs font-semibold transition">
           Enregistrer
@@ -513,7 +513,7 @@
 
   <div class="hairline-divider max-w-6xl mx-auto"></div>
 
-  <!-- SECTION 5 : RÉSERVATION & DEVIS EN LIGNE -->
+  <!-- SECTION 5 : RÉSERVATION & DEVIS EN LIGNE (CONNECTÉ WEB3FORMS) -->
   <section id="devis" class="py-24 sm:py-28">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10">
       <div class="text-center max-w-2xl mx-auto mb-14">
@@ -529,6 +529,9 @@
       <div class="atelier-card rounded-2xl p-6 sm:p-10">
         <!-- Formulaire de réservation directe -->
         <form id="quote-form" onsubmit="handleQuoteSubmit(event)" class="space-y-8">
+          <!-- Champ anti-spam Web3Forms invisible -->
+          <input type="checkbox" id="botcheck" name="botcheck" class="hidden" style="display:none;" tabindex="-1" autocomplete="off" />
+
           <!-- Étape 1 : Configuration sur mesure -->
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -686,6 +689,9 @@
             </div>
           </div>
 
+          <!-- Message d'erreur réseau éventuel -->
+          <div id="quote-error-banner" class="hidden p-4 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-200 text-xs sm:text-sm"></div>
+
           <!-- Total estimé en direct & Soumission -->
           <div class="p-6 rounded-xl bg-obsidian border border-champagne/35 flex flex-col sm:flex-row items-center justify-between gap-5">
             <div class="text-center sm:text-left">
@@ -697,13 +703,13 @@
               <p id="estimate-breakdown" class="text-xs text-aluminum/80 mt-1">250 – 300 Étoiles (300.- CHF)</p>
             </div>
 
-            <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-lg bg-champagne hover:bg-champagneLight text-obsidian text-xs uppercase tracking-[0.18em] font-semibold transition shadow-lg">
+            <button type="submit" id="quote-submit-btn" class="w-full sm:w-auto px-8 py-4 rounded-lg bg-champagne hover:bg-champagneLight disabled:opacity-60 disabled:cursor-not-allowed text-obsidian text-xs uppercase tracking-[0.18em] font-semibold transition shadow-lg">
               Confirmer ma demande
             </button>
           </div>
         </form>
 
-        <!-- Écran de confirmation directe sur le site (masqué tant qu'aucune demande n'est envoyée) -->
+        <!-- Écran de confirmation directe sur le site -->
         <div id="direct-confirmation-panel" class="hidden space-y-6">
           <div class="text-center pb-6 border-b border-white/10">
             <div class="w-14 h-14 rounded-full border border-champagne bg-champagne/10 text-champagne flex items-center justify-center text-xl mx-auto mb-4">
@@ -712,7 +718,7 @@
             <span class="text-[11px] uppercase tracking-[0.22em] text-champagne font-semibold block mb-1">Demande transmise à l'atelier</span>
             <h3 class="font-serif text-3xl font-semibold text-white">Réservation Enregistrée</h3>
             <p class="text-sm text-muted font-light mt-2 max-w-xl mx-auto">
-              Votre dossier a bien été enregistré. Un conseiller <strong class="text-white font-medium">SKYLED AUTO</strong> vous recontactera sous <strong class="text-champagne font-medium">24h</strong> par téléphone ou WhatsApp pour valider les détails techniques et votre créneau.
+              Votre dossier a bien été envoyé par e-mail à l'atelier. Un conseiller <strong class="text-white font-medium">SKYLED AUTO</strong> vous recontactera sous <strong class="text-champagne font-medium">24h</strong> par téléphone ou WhatsApp pour valider les détails techniques et votre créneau.
             </p>
             <div class="inline-flex items-center gap-2.5 mt-4 px-4 py-2 rounded-lg bg-obsidian border border-champagne/40">
               <span class="text-[11px] uppercase tracking-widest text-muted">Référence dossier :</span>
@@ -793,7 +799,7 @@
 
         <div class="flex flex-wrap items-center justify-center gap-3 text-xs">
           <span data-editable="footer_insta" class="px-4 py-2 rounded-lg bg-obsidian border border-white/10 text-champagne font-medium">
-            Instagram : @skyled.auto
+            Instagram : @skyledauto.ch
           </span>
         </div>
       </div>
@@ -812,7 +818,7 @@
       </div>
       <h3 class="font-serif text-2xl font-semibold text-white mb-2">Accès Atelier Sécurisé</h3>
       <p class="text-xs text-muted mb-5 leading-relaxed">
-        Saisissez votre code PIN administrateur pour activer l'édition en direct et consulter les réservations enregistrées.
+        Saisissez votre code PIN administrateur pour activer l'édition en direct et consulter les paramètres.
       </p>
       <form onsubmit="verifyAdminPin(event)" class="space-y-4">
         <div>
@@ -827,39 +833,46 @@
     </div>
   </div>
 
-  <!-- MODAL CHANGEMENT DE CODE PIN -->
-  <div id="pin-settings-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- MODAL PARAMÈTRES PIN & WEB3FORMS -->
+  <div id="admin-settings-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="atelier-card rounded-2xl max-w-md w-full bg-charcoal border-champagne/40 p-7">
       <div class="flex items-center justify-between mb-4">
-        <span class="text-[11px] uppercase tracking-[0.22em] text-champagne font-semibold">Sécurité</span>
-        <button onclick="closePinSettingsModal()" class="p-2 rounded-lg bg-graphite hover:bg-white/10 text-aluminum text-xs">✕</button>
+        <span class="text-[11px] uppercase tracking-[0.22em] text-champagne font-semibold">Configuration Atelier</span>
+        <button onclick="closeAdminSettingsModal()" class="p-2 rounded-lg bg-graphite hover:bg-white/10 text-aluminum text-xs">✕</button>
       </div>
-      <h3 class="font-serif text-2xl font-semibold text-white mb-2">Modifier le Code PIN</h3>
+      <h3 class="font-serif text-2xl font-semibold text-white mb-2">Code PIN &amp; Clé E-mail</h3>
       <p class="text-xs text-muted mb-5 leading-relaxed">
-        Choisissez un nouveau code personnel (4 caractères minimum) pour protéger l'accès à votre mode édition.
+        Modifiez votre code PIN administrateur ou votre clé d'accès Web3Forms pour la réception des devis par e-mail.
       </p>
-      <form onsubmit="saveNewAdminPin(event)" class="space-y-4">
-        <input type="password" id="new-pin-input" minlength="4" required placeholder="Nouveau code PIN" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 text-white text-center tracking-[0.3em] font-mono text-base focus:outline-none focus:border-champagne" />
+      <form onsubmit="saveAdminSettings(event)" class="space-y-4">
+        <div>
+          <label for="new-pin-input" class="block text-xs uppercase tracking-wider text-aluminum mb-1.5">Code PIN (min. 4 caractères)</label>
+          <input type="password" id="new-pin-input" minlength="4" placeholder="Laisser vide pour conserver l'actuel" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white font-mono text-sm focus:outline-none focus:border-champagne" />
+        </div>
+        <div>
+          <label for="web3forms-key-input" class="block text-xs uppercase tracking-wider text-aluminum mb-1.5">Clé Web3Forms (Access Key)</label>
+          <input type="text" id="web3forms-key-input" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white font-mono text-xs focus:outline-none focus:border-champagne" />
+        </div>
         <button type="submit" class="w-full py-3.5 rounded-lg bg-champagne hover:bg-champagneLight text-obsidian text-xs uppercase tracking-[0.18em] font-semibold transition">
-          Enregistrer le nouveau code
+          Enregistrer les paramètres
         </button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL DEMANDES REÇUES (ADMIN) -->
+  <!-- MODAL DEMANDES LOCALES (ADMIN) -->
   <div id="leads-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="atelier-card rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col bg-charcoal border-champagne/30">
       <div class="p-6 border-b border-white/10 flex items-center justify-between">
         <div>
-          <h3 class="font-serif text-2xl font-semibold text-white">Demandes de Devis &amp; Réservations Reçues</h3>
-          <p class="text-xs text-muted mt-0.5">Gérez le statut des réservations clients enregistrées sur cet appareil</p>
+          <h3 class="font-serif text-2xl font-semibold text-white">Demandes enregistrées sur cet appareil</h3>
+          <p class="text-xs text-muted mt-0.5">Toutes les demandes clients sont également envoyées directement dans votre boîte e-mail via Web3Forms</p>
         </div>
         <button onclick="closeLeadsModal()" class="p-2.5 rounded-lg bg-graphite hover:bg-white/10 text-aluminum text-xs">✕</button>
       </div>
       <div id="leads-list-container" class="p-6 overflow-y-auto space-y-4 flex-1"></div>
       <div class="p-4 border-t border-white/10 flex flex-wrap justify-between items-center gap-3">
-        <button onclick="clearAllLeads()" class="text-xs text-rose-400 hover:underline">Vider toutes les demandes</button>
+        <button onclick="clearAllLeads()" class="text-xs text-rose-400 hover:underline">Vider l'historique local</button>
         <button onclick="closeLeadsModal()" class="px-5 py-2 rounded-lg bg-graphite hover:bg-white/10 text-white text-xs font-medium">Fermer</button>
       </div>
     </div>
@@ -869,10 +882,13 @@
   <div id="toast" class="fixed bottom-5 right-5 z-50 px-5 py-3 rounded-lg bg-charcoal border border-champagne/60 text-white text-xs tracking-wide font-medium shadow-2xl hidden"></div>
 
   <script>
-    const STORAGE_CONTENT_KEY = 'skyled_auto_luxury_content_v2';
-    const STORAGE_LEADS_KEY = 'skyled_auto_leads_v3';
+    const STORAGE_CONTENT_KEY = 'skyled_auto_luxury_content_v3';
+    const STORAGE_LEADS_KEY = 'skyled_auto_leads_v4';
     const STORAGE_PIN_KEY = 'skyled_auto_admin_pin_v1';
+    const STORAGE_WEB3FORMS_KEY = 'skyled_auto_web3forms_key_v1';
+
     const DEFAULT_ADMIN_PIN = '2026';
+    const DEFAULT_WEB3FORMS_KEY = '24a3f246-3a30-40a2-8d1d-06bfb1c543c8';
 
     let isEditMode = false;
     let defaultContentSnapshot = {};
@@ -890,6 +906,10 @@
 
     function getAdminPin() {
       return localStorage.getItem(STORAGE_PIN_KEY) || DEFAULT_ADMIN_PIN;
+    }
+
+    function getWeb3FormsKey() {
+      return localStorage.getItem(STORAGE_WEB3FORMS_KEY) || DEFAULT_WEB3FORMS_KEY;
     }
 
     /* Déclenchement secret pour le propriétaire uniquement :
@@ -944,22 +964,28 @@
       }
     }
 
-    function openPinSettingsModal() {
+    function openAdminSettingsModal() {
       document.getElementById('new-pin-input').value = '';
-      document.getElementById('pin-settings-modal').classList.remove('hidden');
+      document.getElementById('web3forms-key-input').value = getWeb3FormsKey();
+      document.getElementById('admin-settings-modal').classList.remove('hidden');
     }
 
-    function closePinSettingsModal() {
-      document.getElementById('pin-settings-modal').classList.add('hidden');
+    function closeAdminSettingsModal() {
+      document.getElementById('admin-settings-modal').classList.add('hidden');
     }
 
-    function saveNewAdminPin(e) {
+    function saveAdminSettings(e) {
       e.preventDefault();
       const nextPin = document.getElementById('new-pin-input').value.trim();
-      if (nextPin.length < 4) return;
-      localStorage.setItem(STORAGE_PIN_KEY, nextPin);
-      closePinSettingsModal();
-      showToast('Nouveau code PIN enregistré.');
+      const nextKey = document.getElementById('web3forms-key-input').value.trim();
+      if (nextPin.length >= 4) {
+        localStorage.setItem(STORAGE_PIN_KEY, nextPin);
+      }
+      if (nextKey) {
+        localStorage.setItem(STORAGE_WEB3FORMS_KEY, nextKey);
+      }
+      closeAdminSettingsModal();
+      showToast('Paramètres atelier enregistrés.');
     }
 
     function captureDefaultContent() {
@@ -1156,8 +1182,18 @@
       };
     }
 
-    function handleQuoteSubmit(e) {
+    async function handleQuoteSubmit(e) {
       e.preventDefault();
+
+      // Protection anti-spam honeypot
+      const botCheck = document.getElementById('botcheck');
+      if (botCheck && botCheck.checked) return;
+
+      const submitBtn = document.getElementById('quote-submit-btn');
+      const errorBanner = document.getElementById('quote-error-banner');
+      errorBanner.classList.add('hidden');
+      errorBanner.textContent = '';
+
       const calc = calculateEstimate();
       const randomNum = Math.floor(1000 + Math.random() * 9000);
       const refCode = `#SKY-2026-${randomNum}`;
@@ -1188,36 +1224,88 @@
         notes: document.getElementById('clientNotes').value.trim()
       };
 
-      lastSubmittedLead = lead;
+      const originalBtnLabel = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Envoi en cours...';
 
       try {
-        const existing = JSON.parse(localStorage.getItem(STORAGE_LEADS_KEY) || '[]');
-        existing.unshift(lead);
-        localStorage.setItem(STORAGE_LEADS_KEY, JSON.stringify(existing));
-        updateLeadsBadge();
+        const payload = {
+          access_key: getWeb3FormsKey(),
+          subject: `Nouvelle réservation SKYLED AUTO — ${lead.ref} (${lead.clientName})`,
+          from_name: 'SKYLED AUTO — Réservation en Ligne',
+          replyto: lead.clientEmail,
+          botcheck: false,
+          Référence_Dossier: lead.ref,
+          Client: lead.clientName,
+          Téléphone_WhatsApp: lead.clientPhone,
+          Email: lead.clientEmail,
+          Véhicule: lead.vehicle,
+          Pays: lead.country,
+          Ville_Canton: lead.city,
+          Logistique: lead.logistics,
+          Créneau_Souhaité: lead.schedule,
+          Prestations_Sélectionnées: lead.configSummary,
+          Estimation_Totale: lead.estimate,
+          Notes_Client: lead.notes || 'Aucune note particulière'
+        };
+
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || 'Erreur lors de la transmission de la demande.');
+        }
+
+        lastSubmittedLead = lead;
+
+        // Sauvegarde locale secondaire sur l'appareil
+        try {
+          const existing = JSON.parse(localStorage.getItem(STORAGE_LEADS_KEY) || '[]');
+          existing.unshift(lead);
+          localStorage.setItem(STORAGE_LEADS_KEY, JSON.stringify(existing));
+          updateLeadsBadge();
+        } catch (storageErr) {
+          console.error(storageErr);
+        }
+
+        // Affichage du récapitulatif de confirmation au client
+        document.getElementById('booking-ref-display').textContent = lead.ref;
+        document.getElementById('receipt-date').textContent = `Émis le ${lead.dateCreated}`;
+        document.getElementById('receipt-client').textContent = lead.clientName;
+        document.getElementById('receipt-contact').textContent = `${lead.clientPhone} • ${lead.clientEmail}`;
+        document.getElementById('receipt-vehicle').textContent = lead.vehicle;
+        document.getElementById('receipt-location').textContent = `${lead.city} (${lead.country})`;
+        document.getElementById('receipt-logistics').textContent = lead.logistics;
+        document.getElementById('receipt-schedule').textContent = lead.schedule;
+        document.getElementById('receipt-config').textContent = lead.configSummary;
+        document.getElementById('receipt-notes').textContent = lead.notes ? `Note client : ${lead.notes}` : '';
+        document.getElementById('receipt-total').textContent = lead.estimate;
+
+        document.getElementById('quote-form').classList.add('hidden');
+        document.getElementById('direct-confirmation-panel').classList.remove('hidden');
+        document.getElementById('devis').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast(`Demande ${lead.ref} envoyée à l'atelier.`);
       } catch (err) {
-        console.error(err);
+        errorBanner.textContent = "Impossible d'envoyer la demande pour le moment. Vérifiez votre connexion internet et réessayez.";
+        errorBanner.classList.remove('hidden');
+        showToast('Échec de l’envoi. Veuillez réessayer.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnLabel;
       }
-
-      document.getElementById('booking-ref-display').textContent = lead.ref;
-      document.getElementById('receipt-date').textContent = `Émis le ${lead.dateCreated}`;
-      document.getElementById('receipt-client').textContent = lead.clientName;
-      document.getElementById('receipt-contact').textContent = `${lead.clientPhone} • ${lead.clientEmail}`;
-      document.getElementById('receipt-vehicle').textContent = lead.vehicle;
-      document.getElementById('receipt-location').textContent = `${lead.city} (${lead.country})`;
-      document.getElementById('receipt-logistics').textContent = lead.logistics;
-      document.getElementById('receipt-schedule').textContent = lead.schedule;
-      document.getElementById('receipt-config').textContent = lead.configSummary;
-      document.getElementById('receipt-notes').textContent = lead.notes ? `Note client : ${lead.notes}` : '';
-      document.getElementById('receipt-total').textContent = lead.estimate;
-
-      document.getElementById('quote-form').classList.add('hidden');
-      document.getElementById('direct-confirmation-panel').classList.remove('hidden');
-      document.getElementById('devis').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function resetBookingFormView() {
       document.getElementById('quote-form').reset();
+      document.getElementById('quote-error-banner').classList.add('hidden');
       document.getElementById('comboPackToggle').checked = false;
       toggleComboPack();
       document.getElementById('direct-confirmation-panel').classList.add('hidden');
@@ -1295,7 +1383,7 @@
       const leads = JSON.parse(localStorage.getItem(STORAGE_LEADS_KEY) || '[]');
 
       if (leads.length === 0) {
-        container.innerHTML = '<p class="text-center text-muted text-sm py-10">Aucune réservation enregistrée pour le moment.</p>';
+        container.innerHTML = '<p class="text-center text-muted text-sm py-10">Aucune réservation enregistrée sur cet appareil. Les demandes clients arrivent directement dans votre boîte e-mail.</p>';
       } else {
         container.innerHTML = leads.map(l => `
           <div class="p-5 rounded-xl bg-obsidian border border-white/10 space-y-3 text-xs sm:text-sm">
@@ -1370,7 +1458,7 @@
       localStorage.setItem(STORAGE_LEADS_KEY, JSON.stringify([]));
       updateLeadsBadge();
       openLeadsModal();
-      showToast('Toutes les demandes ont été supprimées.');
+      showToast('Historique local vidé.');
     }
 
     function showToast(message) {
