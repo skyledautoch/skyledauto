@@ -3,69 +3,136 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SKYLED AUTO | Atelier Sur-Mesure — Ciels Étoilés &amp; Éclairage d'Ambiance Automobile</title>
+  <title>SKYLED AUTO | Atelier Sur-Mesure — Ciels Étoilés &amp; Éclairage LED</title>
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
             sans: ['Plus Jakarta Sans', 'sans-serif'],
-            serif: ['Cormorant Garamond', 'serif'],
+            display: ['Montserrat', 'sans-serif'],
           },
           colors: {
-            obsidian: '#09090B',
-            charcoal: '#121215',
-            graphite: '#19191E',
-            champagne: '#C8B288',
-            champagneLight: '#DFCEAC',
-            aluminum: '#E5E7EB',
-            muted: '#8E929B',
+            carbon: '#07080B',
+            obsidian: '#0E1016',
+            steel: '#161A24',
+            chrome: '#E2E8F0',
+            silver: '#94A3B8',
+            ledCyan: '#00E5FF',
+            ledGold: '#FBBF24',
+            ledMagenta: '#F43F5E',
+            xmasRed: '#DC2626',
+            xmasRedDark: '#991B1B',
+            hollyGreen: '#15803D',
           }
         }
       }
     };
   </script>
   <style>
-    /* Esthétique showroom automobile haut de gamme */
+    /* Trame Fibre de Carbone Noire (#07080B) identique au fond du logo SKYLED AUTO */
     body {
-      background-color: #09090B;
-      color: #F4F4F6;
+      background-color: #07080B;
+      color: #F8FAFC;
       background-image:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(200, 178, 136, 0.08), transparent),
-        radial-gradient(ellipse 60% 40% at 90% 40%, rgba(255, 255, 255, 0.025), transparent);
+        radial-gradient(ellipse 75% 42% at 50% -5%, rgba(0, 229, 255, 0.13), transparent),
+        radial-gradient(ellipse 50% 35% at 85% 15%, rgba(244, 63, 94, 0.08), transparent),
+        radial-gradient(ellipse 45% 30% at 15% 20%, rgba(220, 38, 38, 0.07), transparent),
+        linear-gradient(45deg, rgba(255, 255, 255, 0.018) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.018) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.018) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.018) 75%);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 14px 14px, 14px 14px, 14px 14px, 14px 14px;
+      background-position: 0 0, 0 0, 0 0, 0 0, 0 7px, 7px -7px, -7px 0;
     }
 
-    /* Carte atelier avec bordure métallique ultra-fine */
-    .atelier-card {
-      background: linear-gradient(180deg, rgba(22, 22, 27, 0.85) 0%, rgba(14, 14, 17, 0.95) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
-    }
-    .atelier-card:hover {
-      border-color: rgba(200, 178, 136, 0.42);
-      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.85);
-    }
-
-    /* Séparateur architectural fin */
-    .hairline-divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(200, 178, 136, 0.3) 50%, transparent 100%);
-    }
-
-    /* Dégradé métallique aluminium & champagne */
-    .metallic-heading {
-      background: linear-gradient(180deg, #FFFFFF 15%, #D6D8DE 100%);
+    /* Typographie Chrome Argenté Brossé */
+    .chrome-text {
+      background: linear-gradient(180deg, #FFFFFF 10%, #E2E8F0 50%, #94A3B8 95%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    /* Mode Édition propriétaire uniquement (masqué par défaut) */
+    /* Faisceau lumineux LED RGB signature du logo (Cyan -> Or -> Magenta/Rouge) */
+    .led-beam-line {
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, #00E5FF 25%, #FBBF24 52%, #F43F5E 78%, transparent 100%);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.45);
+    }
+
+    .led-beam-border {
+      position: relative;
+      background: linear-gradient(180deg, rgba(14, 16, 22, 0.94) 0%, rgba(8, 9, 13, 0.98) 100%);
+      border: 1px solid rgba(226, 232, 240, 0.14);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .led-beam-border:hover {
+      border-color: rgba(0, 229, 255, 0.5);
+      box-shadow: 0 20px 45px -18px rgba(0, 0, 0, 0.95), 0 0 28px -12px rgba(0, 229, 255, 0.28);
+    }
+
+    /* Médaillon de profil Noël avec anneau chrome et double halo Cyan / Rouge Noël */
+    .profile-medallion-ring {
+      border: 2px solid rgba(226, 232, 240, 0.65);
+      box-shadow:
+        0 0 24px rgba(0, 229, 255, 0.32),
+        0 0 42px rgba(220, 38, 38, 0.22),
+        inset 0 0 14px rgba(255, 255, 255, 0.12);
+    }
+
+    /* Bouton principal gradient Cyan LED -> Chrome */
+    .btn-led-primary {
+      background: linear-gradient(135deg, #00E5FF 0%, #38BDF8 55%, #E2E8F0 100%);
+      color: #07080B;
+      box-shadow: 0 0 26px rgba(0, 229, 255, 0.32);
+      transition: all 0.25s ease;
+    }
+    .btn-led-primary:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 0 34px rgba(0, 229, 255, 0.5);
+      transform: translateY(-1px);
+    }
+
+    /* Flocons de neige subtils en arrière-plan Hero */
+    .snow-container {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      color: rgba(255, 255, 255, 0.45);
+      user-select: none;
+      animation: snowfall linear infinite;
+    }
+    @keyframes snowfall {
+      0% {
+        transform: translateY(-10px) translateX(0px) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.7;
+      }
+      85% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(620px) translateX(28px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Mode Édition Propriétaire uniquement (100% invisible pour les visiteurs) */
     body.edit-mode-active [data-editable] {
-      outline: 1px dashed rgba(200, 178, 136, 0.85);
+      outline: 1px dashed rgba(0, 229, 255, 0.85);
       outline-offset: 4px;
       border-radius: 4px;
       cursor: text;
@@ -73,712 +140,624 @@
     }
     body.edit-mode-active [data-editable]:hover,
     body.edit-mode-active [data-editable]:focus {
-      background-color: rgba(200, 178, 136, 0.1);
-      outline-color: #DFCEAC;
+      background-color: rgba(0, 229, 255, 0.12);
+      outline-color: #FBBF24;
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-champagne selection:text-obsidian">
+<body class="font-sans antialiased selection:bg-ledCyan selection:text-carbon">
 
-  <!-- Barre d'administration cachée (déverrouillée uniquement par le propriétaire) -->
-  <div id="admin-toolbar" class="hidden fixed top-0 left-0 right-0 z-50 bg-charcoal/95 backdrop-blur-md border-b border-champagne/40 px-4 py-3 shadow-2xl">
+  <!-- BARRE D'ADMINISTRATION CACHÉE (Déverrouillée uniquement via 5 clics sur le logo ou ?admin + PIN) -->
+  <div id="admin-toolbar" class="hidden fixed top-0 left-0 right-0 z-50 bg-obsidian/95 backdrop-blur-xl border-b border-ledCyan/50 px-4 py-3 shadow-2xl">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <span class="h-2 w-2 rounded-full bg-champagne"></span>
-        <span class="text-xs font-semibold tracking-[0.2em] uppercase text-champagne">Mode Édition Atelier</span>
-        <span class="hidden xl:inline text-xs text-muted">Notifications e-mail Web3Forms actives.</span>
+      <div class="flex items-center gap-2.5">
+        <span class="h-2.5 w-2.5 rounded-full bg-ledCyan animate-pulse"></span>
+        <span class="font-display text-xs font-bold tracking-[0.18em] uppercase text-ledCyan">Mode Édition Atelier</span>
+        <span class="hidden xl:inline text-xs text-silver">Cliquez sur n'importe quel texte ou tarif pour le modifier.</span>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <button onclick="openLeadsModal()" class="px-3.5 py-1.5 rounded-lg bg-graphite hover:bg-white/10 border border-white/15 text-aluminum text-xs font-medium transition flex items-center gap-2">
-          <span>Demandes locales</span>
-          <span id="leads-badge" class="px-1.5 py-0.5 rounded bg-champagne text-obsidian text-[10px] font-bold">0</span>
+        <button onclick="openLeadsModal()" class="px-3 py-1.5 rounded-lg bg-steel hover:bg-white/10 border border-white/15 text-chrome text-xs font-medium transition flex items-center gap-2">
+          <span>Demandes reçues</span>
+          <span id="leads-badge" class="px-1.5 py-0.5 rounded bg-ledCyan text-carbon text-[10px] font-bold">0</span>
         </button>
-        <button onclick="openAdminSettingsModal()" class="px-3 py-1.5 rounded-lg bg-graphite hover:bg-white/10 border border-white/15 text-aluminum text-xs font-medium transition">
-          PIN &amp; E-mail
+        <button onclick="openLogoModal()" class="px-3 py-1.5 rounded-lg bg-steel hover:bg-white/10 border border-xmasRed/50 text-rose-200 text-xs font-medium transition">
+          Logo Profil
         </button>
-        <button onclick="saveAllEdits()" class="px-3.5 py-1.5 rounded-lg bg-champagne hover:bg-champagneLight text-obsidian text-xs font-semibold transition">
+        <button onclick="openPinModal()" class="px-3 py-1.5 rounded-lg bg-steel hover:bg-white/10 border border-white/15 text-chrome text-xs font-medium transition">
+          Code PIN
+        </button>
+        <button onclick="saveAllEdits()" class="px-3.5 py-1.5 rounded-lg bg-ledCyan hover:brightness-110 text-carbon text-xs font-bold transition">
           Enregistrer
         </button>
-        <button onclick="exportSiteData()" class="px-3 py-1.5 rounded-lg bg-graphite hover:bg-white/10 border border-white/15 text-aluminum text-xs font-medium transition">
+        <button onclick="exportSiteData()" class="px-3 py-1.5 rounded-lg bg-steel hover:bg-white/10 border border-white/15 text-chrome text-xs font-medium transition">
           Exporter JSON
         </button>
-        <label class="px-3 py-1.5 rounded-lg bg-graphite hover:bg-white/10 border border-white/15 text-aluminum text-xs font-medium transition cursor-pointer">
-          Importer JSON
-          <input type="file" accept=".json" onchange="importSiteData(event)" class="hidden" />
-        </label>
-        <button onclick="resetAllEdits()" class="px-3 py-1.5 rounded-lg bg-transparent hover:bg-rose-950/50 border border-rose-500/30 text-rose-300 text-xs font-medium transition">
+        <button onclick="resetAllEdits()" class="px-3 py-1.5 rounded-lg bg-transparent hover:bg-rose-950/60 border border-rose-500/40 text-rose-300 text-xs font-medium transition">
           Réinitialiser
         </button>
-        <button onclick="disableEditMode()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition">
+        <button onclick="disableEditMode()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition">
           Verrouiller
         </button>
       </div>
     </div>
   </div>
 
-  <!-- En-tête de navigation -->
-  <header id="main-header" class="sticky top-0 z-40 bg-obsidian/85 backdrop-blur-xl border-b border-white/[0.07] transition-all">
+  <!-- EN-TÊTE DE NAVIGATION -->
+  <header id="main-header" class="sticky top-0 z-40 bg-carbon/90 backdrop-blur-xl border-b border-white/[0.08] transition-all">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
       <div class="flex items-center justify-between h-20">
-        <!-- Identité SKYLED AUTO (5 clics rapides ouvrent l'accès admin protégé) -->
-        <a href="#accueil" id="brand-logo-trigger" class="flex items-center gap-3.5 group select-none">
-          <div class="w-10 h-10 rounded-full border border-champagne/50 bg-charcoal flex items-center justify-center group-hover:border-champagne transition">
-            <svg class="w-5 h-5 text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <path d="M12 3L13.8 9.2L20 11L13.8 12.8L12 19L10.2 12.8L4 11L10.2 9.2L12 3Z" />
-              <circle cx="18.5" cy="5.5" r="0.8" fill="currentColor" />
-            </svg>
+        <!-- Logo Profil Noël + Nom de Marque (5 clics rapides ouvrent l'accès PIN admin) -->
+        <a href="#atelier" id="brand-logo-trigger" class="flex items-center gap-3.5 group select-none">
+          <div class="relative w-12 h-12 rounded-full bg-carbon profile-medallion-ring overflow-hidden flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <img id="nav-profile-logo" src="" alt="Logo Noël SKYLED AUTO" class="w-full h-full object-cover" />
           </div>
           <div>
-            <span data-editable="brand_name" class="text-base sm:text-lg font-semibold tracking-[0.22em] text-white block leading-none">SKYLED AUTO</span>
-            <span data-editable="brand_tagline" class="text-[10px] tracking-[0.25em] text-champagne uppercase mt-1 block">Suisse &amp; France</span>
+            <div class="flex items-center gap-2">
+              <span data-editable="brand_name" class="font-display text-base sm:text-lg font-extrabold tracking-[0.18em] chrome-text block leading-none">SKYLED AUTO</span>
+              <span class="px-1.5 py-0.5 rounded bg-xmasRed/25 border border-xmasRed/50 text-[9px] font-display font-bold tracking-wider uppercase text-rose-200">Noël</span>
+            </div>
+            <span data-editable="brand_tagline" class="text-[10px] tracking-[0.2em] text-ledCyan uppercase font-semibold mt-1 block">Édition Fêtes • Suisse &amp; France</span>
           </div>
         </a>
 
-        <!-- Menu Desktop -->
-        <nav class="hidden lg:flex items-center gap-9 text-xs uppercase tracking-[0.16em] font-medium text-muted">
-          <a href="#accueil" class="hover:text-white transition">Atelier</a>
-          <a href="#histoire" class="hover:text-white transition">Savoir-Faire</a>
+        <!-- Navigation Desktop -->
+        <nav class="hidden lg:flex items-center gap-8 text-xs uppercase tracking-[0.15em] font-semibold text-silver">
+          <a href="#atelier" class="hover:text-white transition">Atelier</a>
+          <a href="#savoir-faire" class="hover:text-white transition">Savoir-Faire</a>
           <a href="#prestations" class="hover:text-white transition">Prestations &amp; Tarifs</a>
           <a href="#methode" class="hover:text-white transition">Notre Méthode</a>
-          <a href="#devis" class="px-5 py-2.5 rounded-lg bg-champagne text-obsidian font-semibold tracking-[0.14em] hover:bg-champagneLight transition">
+          <a href="#devis" class="btn-led-primary px-5 py-2.5 rounded-lg font-display text-[11px] font-bold tracking-[0.14em] uppercase">
             Devis Sur-Mesure
           </a>
         </nav>
 
         <!-- Bouton Menu Mobile -->
         <div class="flex items-center lg:hidden">
-          <button onclick="toggleMobileMenu()" class="p-2.5 rounded-lg bg-charcoal border border-white/10 text-aluminum hover:text-champagne" aria-label="Menu">
+          <button onclick="toggleMobileMenu()" class="p-2.5 rounded-lg bg-obsidian border border-white/15 text-chrome hover:text-ledCyan" aria-label="Menu">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 7h16M4 12h16M4 17h16" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16" />
             </svg>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Menu Mobile -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-charcoal border-b border-white/10 px-6 py-5 space-y-3">
-      <a href="#accueil" onclick="toggleMobileMenu()" class="block py-2 text-xs uppercase tracking-[0.18em] text-aluminum hover:text-champagne">Atelier</a>
-      <a href="#histoire" onclick="toggleMobileMenu()" class="block py-2 text-xs uppercase tracking-[0.18em] text-aluminum hover:text-champagne">Qui sommes-nous &amp; Histoire</a>
-      <a href="#prestations" onclick="toggleMobileMenu()" class="block py-2 text-xs uppercase tracking-[0.18em] text-aluminum hover:text-champagne">Prestations &amp; Tarifs</a>
-      <a href="#methode" onclick="toggleMobileMenu()" class="block py-2 text-xs uppercase tracking-[0.18em] text-aluminum hover:text-champagne">Notre Méthode</a>
-      <a href="#devis" onclick="toggleMobileMenu()" class="block text-center mt-3 py-3 rounded-lg bg-champagne text-obsidian text-xs uppercase tracking-[0.16em] font-semibold">
-        Réserver un Devis Gratuit
+    <!-- Menu Mobile Déroulant -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-obsidian border-b border-white/10 px-6 py-5 space-y-3">
+      <a href="#atelier" onclick="toggleMobileMenu()" class="block py-2 text-xs uppercase tracking-[0.16em] text-chrome hover:text-ledCyan">Atelier</a>
+      <a href="#savoir-faire" onclick="toggleMobileMenu()" class="block py-2 text-xs uppercase tracking-[0.16em] text-chrome hover:text-ledCyan">Savoir-Faire</a>
+      <a href="#prestations" onclick="toggleMobileMenu()" class="block py-2 text-xs uppercase tracking-[0.16em] text-chrome hover:text-ledCyan">Prestations &amp; Tarifs</a>
+      <a href="#methode" onclick="toggleMobileMenu()" class="block py-2 text-xs uppercase tracking-[0.16em] text-chrome hover:text-ledCyan">Notre Méthode</a>
+      <a href="#devis" onclick="toggleMobileMenu()" class="btn-led-primary block text-center mt-3 py-3 rounded-lg font-display text-xs uppercase tracking-[0.15em] font-bold">
+        Devis Sur-Mesure
       </a>
     </div>
   </header>
 
-  <!-- SECTION 1 : HERO SHOWROOM -->
-  <section id="accueil" class="relative pt-16 pb-24 sm:pt-24 sm:pb-32 overflow-hidden">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 text-center">
-      <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-charcoal border border-white/10 text-[11px] tracking-[0.2em] uppercase text-champagne mb-7">
-        <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
-        <span data-editable="hero_badge">Atelier Mobile &amp; Sur-Mesure • Suisse &amp; France</span>
+  <!-- SECTION 1 : HERO SHOWROOM ÉDITION FÊTES -->
+  <section id="atelier" class="relative pt-14 pb-24 sm:pt-20 sm:pb-32 overflow-hidden">
+    <!-- Particules de neige subtiles et non intrusives -->
+    <div id="snow-layer" class="snow-container" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 text-center">
+      <!-- Médaillon Vitrine Central avec le Logo de Profil Noël -->
+      <div class="relative mx-auto mb-8 w-32 h-32 sm:w-36 sm:h-36">
+        <div class="absolute -inset-2 rounded-full bg-gradient-to-tr from-ledCyan/30 via-ledGold/20 to-xmasRed/35 blur-lg"></div>
+        <div class="relative w-full h-full rounded-full bg-carbon profile-medallion-ring overflow-hidden flex items-center justify-center">
+          <img id="hero-profile-logo" src="" alt="SKYLED AUTO Édition Noël — Éclairage d'Ambiance & Ciel Étoilé" class="w-full h-full object-cover" />
+        </div>
+        <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-xmasRed border border-white/30 font-display text-[9px] font-extrabold uppercase tracking-[0.18em] text-white shadow-lg whitespace-nowrap">
+          ❄ Édition Noël
+        </span>
       </div>
 
-      <h1 data-editable="hero_title" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.12] metallic-heading mb-6">
-        L'art de la lumière intérieure automobile.
+      <!-- Badge Atelier -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-obsidian/90 border border-white/15 text-[11px] font-display tracking-[0.16em] uppercase text-chrome mb-6 shadow-md">
+        <span class="w-2 h-2 rounded-full bg-ledCyan shadow-[0_0_8px_#00E5FF]"></span>
+        <span data-editable="hero_badge">ÉDITION FÊTES • ATELIER MOBILE &amp; SUR-MESURE • SUISSE &amp; FRANCE</span>
+      </div>
+
+      <!-- Titre Principal Chrome Argenté -->
+      <h1 data-editable="hero_title" class="font-display text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12] chrome-text mb-5">
+        L’art de la lumière intérieure automobile.
       </h1>
 
-      <p data-editable="hero_subtitle" class="text-base sm:text-lg text-muted font-light leading-relaxed max-w-2xl mx-auto mb-10">
-        Intégration haute précision de <span class="text-aluminum font-normal">ciels étoilés en fibre optique</span> et d'<span class="text-aluminum font-normal">éclairage d'ambiance LED 64 couleurs</span>. Finition invisible d'origine, intervention de jour comme de nuit et garantie d'un an.
+      <!-- Faisceau lumineux LED RGB -->
+      <div class="led-beam-line max-w-sm mx-auto mb-6"></div>
+
+      <!-- Sous-titre -->
+      <p data-editable="hero_subtitle" class="text-base sm:text-lg text-silver font-light leading-relaxed max-w-2xl mx-auto mb-10">
+        Intégration haute précision de <span class="text-white font-medium">ciels étoilés en fibre optique</span> et d’<span class="text-white font-medium">éclairage d’ambiance</span>. Finition invisible d’origine, intervention de jour comme de nuit et garantie d’un an.
       </p>
 
+      <!-- Boutons d'Action -->
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
-        <a href="#devis" class="w-full sm:w-auto px-8 py-4 rounded-lg bg-champagne hover:bg-champagneLight text-obsidian text-xs uppercase tracking-[0.18em] font-semibold transition text-center">
-          Demander un devis gratuit
+        <a href="#devis" class="btn-led-primary w-full sm:w-auto px-8 py-4 rounded-xl font-display text-xs uppercase tracking-[0.16em] font-extrabold text-center">
+          DEMANDER UN DEVIS GRATUIT
         </a>
-        <a href="#prestations" class="w-full sm:w-auto px-8 py-4 rounded-lg bg-charcoal hover:bg-graphite border border-white/12 hover:border-champagne/40 text-aluminum text-xs uppercase tracking-[0.18em] font-medium transition text-center">
-          Consulter les tarifs
+        <a href="#prestations" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-obsidian hover:bg-steel border border-white/20 hover:border-ledCyan/50 text-chrome font-display text-xs uppercase tracking-[0.16em] font-bold transition text-center">
+          CONSULTER LES TARIFS
         </a>
       </div>
 
-      <!-- Encart Offre Signature sobre -->
-      <div class="atelier-card rounded-2xl p-6 sm:p-7 max-w-2xl mx-auto mb-14 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-champagne/30">
-        <div>
-          <span data-editable="promo_badge" class="text-[11px] uppercase tracking-[0.2em] text-champagne font-semibold block">Offre Combinée Signature</span>
-          <p data-editable="promo_desc" class="text-sm text-aluminum mt-1">400 étoiles + Pack Intégral LED (Pieds, Portières &amp; Cockpit)</p>
-        </div>
-        <div class="text-left sm:text-right shrink-0">
-          <span data-editable="promo_price" class="font-serif text-2xl sm:text-3xl font-semibold text-white">550.- CHF</span>
+      <!-- Carte Offre Combinée Signature SKYLED (Bordure LED RGB & Noël) -->
+      <div class="relative max-w-2xl mx-auto mb-14 rounded-2xl p-[1px] bg-gradient-to-r from-ledCyan via-ledGold to-xmasRed shadow-[0_0_35px_rgba(0,229,255,0.18)]">
+        <div class="rounded-2xl bg-obsidian/95 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span data-editable="promo_badge" class="font-display text-[11px] uppercase tracking-[0.18em] text-ledCyan font-extrabold">
+                OFFRE COMBINÉE SIGNATURE SKYLED
+              </span>
+              <span class="px-2 py-0.5 rounded bg-hollyGreen/25 border border-hollyGreen/50 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">
+                Spécial Fêtes
+              </span>
+            </div>
+            <p data-editable="promo_desc" class="text-sm sm:text-base text-chrome font-medium">
+              400 étoiles + Pack Intégral LED (Pieds, Portières &amp; Cockpit)
+            </p>
+          </div>
+          <div class="text-left sm:text-right shrink-0">
+            <span class="text-[10px] uppercase tracking-widest text-silver block">Forfait tout compris</span>
+            <span data-editable="promo_price" class="font-display text-2xl sm:text-3xl font-black chrome-text">550.- CHF</span>
+          </div>
         </div>
       </div>
 
-      <!-- Chiffres clés sobres -->
-      <div class="grid grid-cols-3 gap-6 pt-8 border-t border-white/[0.08] max-w-2xl mx-auto">
+      <!-- Barre des 3 Indicateurs Clés -->
+      <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-8 border-t border-white/[0.08] max-w-2xl mx-auto">
         <div>
-          <div data-editable="stat_1_val" class="font-serif text-2xl sm:text-3xl font-semibold text-white">+4 Ans</div>
-          <div data-editable="stat_1_lbl" class="text-xs text-muted mt-1">D'expertise dédiée</div>
+          <div data-editable="stat_1_val" class="font-display text-xl sm:text-3xl font-extrabold text-white">+4 Ans</div>
+          <div data-editable="stat_1_lbl" class="text-xs text-silver mt-1">D’expérience</div>
         </div>
         <div>
-          <div data-editable="stat_2_val" class="font-serif text-2xl sm:text-3xl font-semibold text-champagne">1 An</div>
-          <div data-editable="stat_2_lbl" class="text-xs text-muted mt-1">De garantie incluse*</div>
+          <div data-editable="stat_2_val" class="font-display text-xl sm:text-3xl font-extrabold text-ledCyan">1 An</div>
+          <div data-editable="stat_2_lbl" class="text-xs text-silver mt-1">De garantie incluse</div>
         </div>
         <div>
-          <div data-editable="stat_3_val" class="font-serif text-2xl sm:text-3xl font-semibold text-white">Jour / Nuit</div>
-          <div data-editable="stat_3_lbl" class="text-xs text-muted mt-1">Selon vos horaires</div>
+          <div data-editable="stat_3_val" class="font-display text-xl sm:text-3xl font-extrabold text-white">Jour / Nuit</div>
+          <div data-editable="stat_3_lbl" class="text-xs text-silver mt-1">Selon vos horaires</div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="hairline-divider max-w-6xl mx-auto"></div>
+  <div class="led-beam-line max-w-6xl mx-auto"></div>
 
-  <!-- SECTION 2 : QUI SOMMES-NOUS & NOTRE HISTOIRE -->
-  <section id="histoire" class="py-24 sm:py-28">
+  <!-- SECTION 2 : SAVOIR-FAIRE / ATELIER -->
+  <section id="savoir-faire" class="py-24 sm:py-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-      <div class="grid lg:grid-cols-12 gap-14 items-start">
-        <div class="lg:col-span-6">
-          <span class="text-xs uppercase tracking-[0.24em] text-champagne font-medium">L'Atelier &amp; Son Histoire</span>
-          <h2 data-editable="about_title" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold metallic-heading mt-3 mb-7 leading-tight">
-            L'exigence d'une finition d'origine, pensée pour les passionnés.
-          </h2>
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="font-display text-xs uppercase tracking-[0.22em] text-ledCyan font-bold">Excellence &amp; Précision</span>
+        <h2 data-editable="sf_title" class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold chrome-text mt-3 mb-4">
+          Notre Savoir-Faire Atelier
+        </h2>
+        <p data-editable="sf_subtitle" class="text-sm sm:text-base text-silver font-light leading-relaxed">
+          Chaque véhicule est traité avec la rigueur d'une préparation d'origine en Suisse et en France : zéro câble apparent, zéro vibration, rendu showroom.
+        </p>
+      </div>
 
-          <div class="space-y-5 text-muted text-sm sm:text-base font-light leading-relaxed">
-            <p data-editable="about_p1">
-              Fondée par des passionnés d'esthétique automobile, <strong class="text-white font-medium">SKYLED AUTO</strong> est née d'une conviction : l'éclairage intérieur transforme radicalement le plaisir de conduite de nuit, à condition d'être exécuté avec la précision d'un sellier-garnisseur.
+      <div class="grid md:grid-cols-3 gap-7">
+        <!-- Carte 1 : Intégration OEM Invisible -->
+        <div class="led-beam-border rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-steel border border-ledCyan/30 flex items-center justify-center text-ledCyan mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 data-editable="sf_1_title" class="font-display text-xl font-bold text-white mb-3">
+              Intégration Invisible OEM
+            </h3>
+            <p data-editable="sf_1_desc" class="text-sm text-silver font-light leading-relaxed">
+              Démontage minutieux des garnitures et du pavillon. Passage des faisceaux gainés dans les chemins d'origine sans altérer l'électronique constructeur ni les airbags.
             </p>
-            <p data-editable="about_p2">
-              Forts de <strong class="text-white font-medium">plus de 4 ans d'expérience</strong> en <strong class="text-champagne font-normal">Suisse</strong> et en <strong class="text-champagne font-normal">France</strong>, nous maîtrisons le démontage minutieux des ciels de toit et des garnitures de portes sur tous types de véhicules — citadines, berlines, coupés sportifs et SUV — sans aucun câble apparent ni altération des faisceaux d'origine.
-            </p>
-            <p data-editable="about_p3">
-              Pour s'adapter aux contraintes de nos clients, nous avons imaginé un service sur-mesure incluant la <strong class="text-white font-medium">prise en charge gratuite du véhicule</strong> et la possibilité d'intervenir <strong class="text-white font-medium">de nuit comme de jour</strong>, afin de vous restituer votre voiture prête dès le lendemain matin.
-            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/[0.07] text-[11px] font-display uppercase tracking-wider text-ledCyan font-semibold">
+            Finition Qualité Constructeur
           </div>
         </div>
 
-        <!-- 3 engagements qualité -->
-        <div class="lg:col-span-6 space-y-5">
-          <div class="atelier-card rounded-2xl p-7">
-            <div class="flex items-baseline justify-between mb-2">
-              <h3 data-editable="pillar_1_title" class="font-serif text-xl sm:text-2xl font-semibold text-white">Plus de 4 ans d'expérience</h3>
-              <span class="text-xs font-mono text-champagne">01</span>
+        <!-- Carte 2 : Contrôle App & RF 64+ Couleurs -->
+        <div class="led-beam-border rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-steel border border-ledGold/40 flex items-center justify-center text-ledGold mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
             </div>
-            <p data-editable="pillar_1_desc" class="text-sm text-muted font-light leading-relaxed">
-              Une expertise éprouvée sur des dizaines de modèles européens et internationaux, garantissant une pose propre, silencieuse et durable.
+            <h3 data-editable="sf_2_title" class="font-display text-xl font-bold text-white mb-3">
+              Pilotage App &amp; RF • 64+ Couleurs
+            </h3>
+            <p data-editable="sf_2_desc" class="text-sm text-silver font-light leading-relaxed">
+              Contrôle complet depuis votre smartphone Bluetooth et télécommande RF : plus de 64 teintes, scintillement naturel, mode étoiles filantes et synchronisation musicale.
             </p>
           </div>
+          <div class="mt-6 pt-4 border-t border-white/[0.07] text-[11px] font-display uppercase tracking-wider text-ledGold font-semibold">
+            Étoiles Filantes &amp; Scintillement
+          </div>
+        </div>
 
-          <div class="atelier-card rounded-2xl p-7">
-            <div class="flex items-baseline justify-between mb-2">
-              <h3 data-editable="pillar_2_title" class="font-serif text-xl sm:text-2xl font-semibold text-white">Matériel sélectionné &amp; tarifs justes</h3>
-              <span class="text-xs font-mono text-champagne">02</span>
+        <!-- Carte 3 : Flexibilité Atelier & Mobile Jour/Nuit -->
+        <div class="led-beam-border rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-steel border border-xmasRed/50 flex items-center justify-center text-rose-400 mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
             </div>
-            <p data-editable="pillar_2_desc" class="text-sm text-muted font-light leading-relaxed">
-              Générateurs LED haute fiabilité, fibres optiques de différents diamètres pour un réalisme naturel, et guides lumineux ultra-fins à prix maîtrisés.
+            <h3 data-editable="sf_3_title" class="font-display text-xl font-bold text-white mb-3">
+              Flexibilité Jour / Nuit &amp; Mobile
+            </h3>
+            <p data-editable="sf_3_desc" class="text-sm text-silver font-light leading-relaxed">
+              Prise en charge gratuite de votre véhicule en Suisse et en France. Intervention possible de nuit comme de jour pour récupérer votre voiture prête dès le matin.
             </p>
           </div>
-
-          <div class="atelier-card rounded-2xl p-7">
-            <div class="flex items-baseline justify-between mb-2">
-              <h3 data-editable="pillar_3_title" class="font-serif text-xl sm:text-2xl font-semibold text-white">1 an de garantie (conditions applicables)</h3>
-              <span class="text-xs font-mono text-champagne">03</span>
-            </div>
-            <p data-editable="pillar_3_desc" class="text-sm text-muted font-light leading-relaxed">
-              Chaque prestation bénéficie d'une garantie d'un an couvrant le matériel et l'installation pour une tranquillité d'esprit totale.
-            </p>
+          <div class="mt-6 pt-4 border-t border-white/[0.07] text-[11px] font-display uppercase tracking-wider text-rose-400 font-semibold">
+            Garantie 1 An Incluse
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="hairline-divider max-w-6xl mx-auto"></div>
+  <div class="led-beam-line max-w-6xl mx-auto"></div>
 
   <!-- SECTION 3 : PRESTATIONS & TARIFS -->
   <section id="prestations" class="py-24 sm:py-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
       <div class="text-center max-w-2xl mx-auto mb-16">
-        <span class="text-xs uppercase tracking-[0.24em] text-champagne font-medium">Catalogue &amp; Tarification</span>
-        <h2 data-editable="services_title" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold metallic-heading mt-3 mb-4">
+        <span class="font-display text-xs uppercase tracking-[0.22em] text-ledCyan font-bold">Catalogue &amp; Tarifs</span>
+        <h2 data-editable="tarifs_title" class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold chrome-text mt-3 mb-4">
           Prestations &amp; Tarifs
         </h2>
-        <p data-editable="services_subtitle" class="text-sm sm:text-base text-muted font-light">
-          Des formules claires et transparentes en francs suisses (CHF), pilotables par application mobile Bluetooth et télécommande dédiée.
+        <p data-editable="tarifs_subtitle" class="text-sm sm:text-base text-silver font-light">
+          Tarification transparente tout compris en francs suisses (CHF). Sélectionnez votre formule pour pré-remplir votre demande de réservation.
         </p>
       </div>
 
-      <div class="grid lg:grid-cols-2 gap-8">
-        <!-- Carte 1 : Ciel Étoilé -->
-        <div class="atelier-card rounded-2xl p-7 sm:p-9 flex flex-col justify-between">
+      <div class="grid lg:grid-cols-2 gap-8 mb-8">
+        <!-- Colonne 1 : Ciels Étoilés Fibre Optique -->
+        <div class="led-beam-border rounded-2xl p-7 sm:p-9 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between pb-6 mb-6 border-b border-white/[0.08]">
+            <div class="flex items-center justify-between pb-5 mb-6 border-b border-white/[0.08]">
               <div>
-                <span class="text-[11px] uppercase tracking-[0.2em] text-champagne block mb-1">Fibre Optique Sur-Mesure</span>
-                <h3 data-editable="starlight_card_title" class="font-serif text-2xl sm:text-3xl font-semibold text-white">Ciel Étoilé Automobile</h3>
+                <span class="font-display text-[11px] uppercase tracking-[0.18em] text-ledCyan font-bold block mb-1">Fibre Optique Haute Densité</span>
+                <h3 data-editable="cat_star_title" class="font-display text-2xl font-extrabold text-white">Ciels Étoilés Fibre Optique</h3>
               </div>
-              <span class="text-champagne text-xl">✦</span>
+              <span class="text-ledCyan text-2xl">✦</span>
             </div>
 
-            <p data-editable="starlight_card_desc" class="text-sm text-muted font-light mb-7 leading-relaxed">
-              Perçage individuel du pavillon, scintillement naturel réglable, palette de couleurs infinie et option étoiles filantes sur demande.
-            </p>
-
-            <div class="divide-y divide-white/[0.07]">
-              <div class="py-4 flex items-center justify-between gap-4">
+            <div class="space-y-4">
+              <!-- Formule 200 étoiles -->
+              <div class="p-4 rounded-xl bg-carbon/80 border border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <span data-editable="star_tier_1_name" class="text-sm sm:text-base font-medium text-white block">250 – 300 Étoiles</span>
-                  <span data-editable="star_tier_1_sub" class="text-xs text-muted">Coupés &amp; pavillons compacts</span>
+                  <span data-editable="s1_name" class="font-display text-sm sm:text-base font-bold text-white block">200 Étoiles</span>
+                  <span data-editable="s1_desc" class="text-xs text-silver">Idéal coupés &amp; pavillons compacts • 64+ couleurs</span>
                 </div>
-                <span data-editable="star_tier_1_price" class="font-serif text-xl sm:text-2xl font-semibold text-champagne">300.- CHF</span>
+                <div class="flex items-center justify-between sm:justify-end gap-4">
+                  <span data-editable="s1_price" class="font-display text-lg sm:text-xl font-extrabold text-ledCyan">300.- CHF</span>
+                  <button type="button" onclick="selectServiceFormula('Ciel Étoilé 200 Étoiles — 300.- CHF')" class="px-3.5 py-2 rounded-lg bg-steel hover:bg-ledCyan hover:text-carbon border border-white/15 text-xs font-display font-bold uppercase tracking-wider transition">
+                    Choisir cette formule
+                  </button>
+                </div>
               </div>
 
-              <div class="py-4 flex items-center justify-between gap-4">
+              <!-- Formule 400 étoiles -->
+              <div class="p-4 rounded-xl bg-carbon/80 border border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <span data-editable="star_tier_2_name" class="text-sm sm:text-base font-medium text-white block">450 Étoiles</span>
-                  <span data-editable="star_tier_2_sub" class="text-xs text-muted">Rendu équilibré berlines &amp; compactes</span>
+                  <span data-editable="s2_name" class="font-display text-sm sm:text-base font-bold text-white block">400 Étoiles</span>
+                  <span data-editable="s2_desc" class="text-xs text-silver">Équilibre parfait berlines &amp; compactes</span>
                 </div>
-                <span data-editable="star_tier_2_price" class="font-serif text-xl sm:text-2xl font-semibold text-champagne">400.- CHF</span>
+                <div class="flex items-center justify-between sm:justify-end gap-4">
+                  <span data-editable="s2_price" class="font-display text-lg sm:text-xl font-extrabold text-ledCyan">420.- CHF</span>
+                  <button type="button" onclick="selectServiceFormula('Ciel Étoilé 400 Étoiles — 420.- CHF')" class="px-3.5 py-2 rounded-lg bg-steel hover:bg-ledCyan hover:text-carbon border border-white/15 text-xs font-display font-bold uppercase tracking-wider transition">
+                    Choisir cette formule
+                  </button>
+                </div>
               </div>
 
-              <div class="py-4 flex items-center justify-between gap-4">
+              <!-- Formule 600 étoiles -->
+              <div class="p-4 rounded-xl bg-carbon/80 border border-ledCyan/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <div class="flex items-center gap-2.5">
-                    <span data-editable="star_tier_3_name" class="text-sm sm:text-base font-medium text-white">600 Étoiles</span>
-                    <span class="px-2 py-0.5 rounded bg-champagne/15 border border-champagne/40 text-champagne text-[10px] uppercase tracking-wider font-semibold">Recommandé</span>
+                  <div class="flex items-center gap-2">
+                    <span data-editable="s3_name" class="font-display text-sm sm:text-base font-bold text-white">600 Étoiles</span>
+                    <span class="px-2 py-0.5 rounded bg-ledCyan/20 text-ledCyan text-[10px] font-bold uppercase">Populaire</span>
                   </div>
-                  <span data-editable="star_tier_3_sub" class="text-xs text-muted">Voûte céleste dense et immersive</span>
+                  <span data-editable="s3_desc" class="text-xs text-silver">Voûte céleste dense, scintillement naturel</span>
                 </div>
-                <span data-editable="star_tier_3_price" class="font-serif text-xl sm:text-2xl font-semibold text-champagne">500.- CHF</span>
+                <div class="flex items-center justify-between sm:justify-end gap-4">
+                  <span data-editable="s3_price" class="font-display text-lg sm:text-xl font-extrabold text-ledCyan">520.- CHF</span>
+                  <button type="button" onclick="selectServiceFormula('Ciel Étoilé 600 Étoiles — 520.- CHF')" class="px-3.5 py-2 rounded-lg bg-steel hover:bg-ledCyan hover:text-carbon border border-white/15 text-xs font-display font-bold uppercase tracking-wider transition">
+                    Choisir cette formule
+                  </button>
+                </div>
               </div>
 
-              <div class="py-4 flex items-center justify-between gap-4">
+              <!-- Formule 800 étoiles + Étoiles filantes -->
+              <div class="p-4 rounded-xl bg-carbon/80 border border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <span data-editable="star_tier_4_name" class="text-sm sm:text-base font-medium text-white block">800 Étoiles</span>
-                  <span data-editable="star_tier_4_sub" class="text-xs text-muted">Densité maximale SUV &amp; grands habitacles</span>
+                  <span data-editable="s4_name" class="font-display text-sm sm:text-base font-bold text-white block">800 Étoiles + Étoiles filantes</span>
+                  <span data-editable="s4_desc" class="text-xs text-silver">Rendu prestige SUV &amp; grands pavillons</span>
                 </div>
-                <span data-editable="star_tier_4_price" class="font-serif text-xl sm:text-2xl font-semibold text-champagne">600.- CHF</span>
+                <div class="flex items-center justify-between sm:justify-end gap-4">
+                  <span data-editable="s4_price" class="font-display text-lg sm:text-xl font-extrabold text-ledCyan">600.- CHF</span>
+                  <button type="button" onclick="selectServiceFormula('Ciel Étoilé 800 Étoiles + Étoiles filantes — 600.- CHF')" class="px-3.5 py-2 rounded-lg bg-steel hover:bg-ledCyan hover:text-carbon border border-white/15 text-xs font-display font-bold uppercase tracking-wider transition">
+                    Choisir cette formule
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-
-          <div class="mt-6 pt-5 border-t border-white/[0.08] flex items-center justify-between text-xs text-muted">
-            <span data-editable="starlight_note">*Durée selon modèle de véhicule et nombre d'étoiles</span>
-            <a href="#devis" onclick="preselectQuote('ciel')" class="text-champagne uppercase tracking-wider font-semibold hover:text-champagneLight">Configurer →</a>
           </div>
         </div>
 
-        <!-- Carte 2 : Éclairage d'Ambiance LED -->
-        <div class="atelier-card rounded-2xl p-7 sm:p-9 flex flex-col justify-between">
+        <!-- Colonne 2 : Éclairage d'Ambiance LED -->
+        <div class="led-beam-border rounded-2xl p-7 sm:p-9 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between pb-6 mb-6 border-b border-white/[0.08]">
+            <div class="flex items-center justify-between pb-5 mb-6 border-b border-white/[0.08]">
               <div>
-                <span class="text-[11px] uppercase tracking-[0.2em] text-champagne block mb-1">Intégration 64 Couleurs</span>
-                <h3 data-editable="led_card_title" class="font-serif text-2xl sm:text-3xl font-semibold text-white">Éclairage d'Ambiance LED</h3>
+                <span class="font-display text-[11px] uppercase tracking-[0.18em] text-ledGold font-bold block mb-1">Guides Lumineux Acryliques 64+ Couleurs</span>
+                <h3 data-editable="cat_led_title" class="font-display text-2xl font-extrabold text-white">Éclairage d'Ambiance LED</h3>
               </div>
-              <span class="text-champagne text-xl">◈</span>
+              <span class="text-ledGold text-2xl">◈</span>
             </div>
 
-            <p data-editable="led_card_desc" class="text-sm text-muted font-light mb-7 leading-relaxed">
-              Guides lumineux acryliques ultra-fins insérés dans les joints d'origine. Intensité modulable, transitions douces et contrôle par application.
-            </p>
-
-            <div class="divide-y divide-white/[0.07]">
-              <div class="py-4 flex items-center justify-between gap-4">
+            <div class="space-y-4">
+              <!-- Pack Pieds -->
+              <div class="p-4 rounded-xl bg-carbon/80 border border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <span data-editable="led_tier_1_name" class="text-sm sm:text-base font-medium text-white block">Pack Avant</span>
-                  <span data-editable="led_tier_1_sub" class="text-xs text-muted">Tableau de bord + Console centrale</span>
+                  <span data-editable="l1_name" class="font-display text-sm sm:text-base font-bold text-white block">Pack Pieds</span>
+                  <span data-editable="l1_desc" class="text-xs text-silver">Éclairage caves à pieds avant &amp; arrière synchronisé</span>
                 </div>
-                <span data-editable="led_tier_1_price" class="font-serif text-xl sm:text-2xl font-semibold text-champagne">Dès 90.- CHF</span>
+                <div class="flex items-center justify-between sm:justify-end gap-4">
+                  <span data-editable="l1_price" class="font-display text-lg sm:text-xl font-extrabold text-ledGold">90.- CHF</span>
+                  <button type="button" onclick="selectServiceFormula('Éclairage LED Pack Pieds — 90.- CHF')" class="px-3.5 py-2 rounded-lg bg-steel hover:bg-ledGold hover:text-carbon border border-white/15 text-xs font-display font-bold uppercase tracking-wider transition">
+                    Choisir cette formule
+                  </button>
+                </div>
               </div>
 
-              <div class="py-4 flex items-center justify-between gap-4">
+              <!-- Pack Portières & Tableau de bord -->
+              <div class="p-4 rounded-xl bg-carbon/80 border border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <span data-editable="led_tier_2_name" class="text-sm sm:text-base font-medium text-white block">Pack Ambiance</span>
-                  <span data-editable="led_tier_2_sub" class="text-xs text-muted">Tableau de bord, Console + Portières</span>
+                  <span data-editable="l2_name" class="font-display text-sm sm:text-base font-bold text-white block">Pack Portières &amp; Tableau de bord</span>
+                  <span data-editable="l2_desc" class="text-xs text-silver">Lignes lumineuses continues cockpit + 4 portières</span>
                 </div>
-                <span data-editable="led_tier_2_price" class="font-serif text-xl sm:text-2xl font-semibold text-champagne">Dès 190.- CHF</span>
+                <div class="flex items-center justify-between sm:justify-end gap-4">
+                  <span data-editable="l2_price" class="font-display text-lg sm:text-xl font-extrabold text-ledGold">240.- CHF</span>
+                  <button type="button" onclick="selectServiceFormula('Éclairage LED Pack Portières & Tableau de bord — 240.- CHF')" class="px-3.5 py-2 rounded-lg bg-steel hover:bg-ledGold hover:text-carbon border border-white/15 text-xs font-display font-bold uppercase tracking-wider transition">
+                    Choisir cette formule
+                  </button>
+                </div>
               </div>
 
-              <div class="py-4 flex items-center justify-between gap-4">
+              <!-- Pack Intégral LED -->
+              <div class="p-4 rounded-xl bg-carbon/80 border border-ledGold/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <div class="flex items-center gap-2.5">
-                    <span data-editable="led_tier_3_name" class="text-sm sm:text-base font-medium text-white">Pack Intégral</span>
-                    <span class="px-2 py-0.5 rounded bg-champagne/15 border border-champagne/40 text-champagne text-[10px] uppercase tracking-wider font-semibold">Complet</span>
+                  <div class="flex items-center gap-2">
+                    <span data-editable="l3_name" class="font-display text-sm sm:text-base font-bold text-white">Pack Intégral LED</span>
+                    <span class="px-2 py-0.5 rounded bg-ledGold/20 text-ledGold text-[10px] font-bold uppercase">Complet</span>
                   </div>
-                  <span data-editable="led_tier_3_sub" class="text-xs text-muted">Cockpit, Portières &amp; Caves à pieds</span>
+                  <span data-editable="l3_desc" class="text-xs text-silver">Cockpit, Console, 4 Portières, Bacs &amp; Caves à pieds</span>
                 </div>
-                <span data-editable="led_tier_3_price" class="font-serif text-xl sm:text-2xl font-semibold text-champagne">Dès 290.- CHF</span>
-              </div>
-
-              <div class="py-4 flex items-center justify-between gap-4">
-                <div>
-                  <span data-editable="led_tier_4_name" class="text-sm sm:text-base font-medium text-white block">Pack Premium</span>
-                  <span data-editable="led_tier_4_sub" class="text-xs text-muted">Pack Intégral + Aérateurs turbine lumineux</span>
+                <div class="flex items-center justify-between sm:justify-end gap-4">
+                  <span data-editable="l3_price" class="font-display text-lg sm:text-xl font-extrabold text-ledGold">390.- CHF</span>
+                  <button type="button" onclick="selectServiceFormula('Pack Intégral LED — 390.- CHF')" class="px-3.5 py-2 rounded-lg bg-steel hover:bg-ledGold hover:text-carbon border border-white/15 text-xs font-display font-bold uppercase tracking-wider transition">
+                    Choisir cette formule
+                  </button>
                 </div>
-                <span data-editable="led_tier_4_price" class="font-serif text-xl sm:text-2xl font-semibold text-champagne">Dès 390.- CHF</span>
               </div>
             </div>
           </div>
 
-          <div class="mt-6 pt-5 border-t border-white/[0.08] flex items-center justify-between text-xs text-muted">
-            <span data-editable="led_note">Compatible toutes marques et générations</span>
-            <a href="#devis" onclick="preselectQuote('led')" class="text-champagne uppercase tracking-wider font-semibold hover:text-champagneLight">Configurer →</a>
+          <div class="mt-6 pt-4 border-t border-white/[0.08] text-xs text-silver flex items-center justify-between">
+            <span>Pilotage App Smartphone &amp; Télécommande inclus</span>
+            <span class="text-chrome font-medium">Toutes marques</span>
           </div>
         </div>
       </div>
 
-      <!-- Bannière Offre Combinée -->
-      <div class="mt-8 atelier-card rounded-2xl p-7 sm:p-9 border-champagne/30 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div class="text-center md:text-left">
-          <span data-editable="combo_tag" class="text-[11px] uppercase tracking-[0.22em] text-champagne font-semibold block mb-1.5">
-            Configuration Complète • Offre Spéciale
-          </span>
-          <h3 data-editable="combo_title" class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-1.5">
-            400 Étoiles + Pack Intégral LED (Pieds, Portières &amp; Cockpit)
-          </h3>
-          <p data-editable="combo_desc" class="text-sm text-muted font-light">
-            Harmonie complète entre votre pavillon étoilé et l'éclairage périphérique de l'habitacle.
-          </p>
-        </div>
-        <div class="flex flex-col sm:flex-row items-center gap-5 shrink-0">
-          <div class="text-center sm:text-right">
-            <span class="text-[11px] uppercase tracking-widest text-muted block">Forfait tout compris</span>
-            <span data-editable="combo_price" class="font-serif text-3xl font-semibold text-champagne">550.- CHF</span>
+      <!-- Bannière Offre Combinée Signature (Économie de 260.- CHF) -->
+      <div class="rounded-2xl p-[1.5px] bg-gradient-to-r from-ledCyan via-ledGold to-xmasRed shadow-[0_0_40px_rgba(244,63,94,0.18)]">
+        <div class="rounded-2xl bg-obsidian p-7 sm:p-9 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div class="text-center lg:text-left">
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-2">
+              <span data-editable="combo_tag" class="font-display text-xs uppercase tracking-[0.2em] text-ledCyan font-extrabold">
+                OFFRE COMBINÉE SIGNATURE
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-xmasRed/25 border border-xmasRed/60 text-rose-200 font-display text-[11px] font-bold uppercase">
+                Économie de 260.- CHF
+              </span>
+            </div>
+            <h3 data-editable="combo_title" class="font-display text-xl sm:text-2xl font-extrabold text-white mb-1.5">
+              400 Étoiles + Pack Intégral LED (Pieds, Portières &amp; Cockpit)
+            </h3>
+            <p data-editable="combo_desc" class="text-sm text-silver font-light">
+              L'alliance ultime : pavillon étoilé 400 brins + éclairage LED intégral synchronisé dans tout l'habitacle.
+            </p>
           </div>
-          <a href="#devis" onclick="preselectQuote('pack')" class="px-6 py-3.5 rounded-lg bg-champagne hover:bg-champagneLight text-obsidian text-xs uppercase tracking-[0.16em] font-semibold transition">
-            Configurer ce forfait
-          </a>
+          <div class="flex flex-col sm:flex-row items-center gap-5 shrink-0">
+            <div class="text-center sm:text-right">
+              <span class="text-xs line-through text-silver block">810.- CHF</span>
+              <span data-editable="combo_price" class="font-display text-3xl font-black chrome-text">550.- CHF</span>
+            </div>
+            <button type="button" onclick="selectServiceFormula('Offre Combinée Signature : 400 Étoiles + Pack Intégral LED — 550.- CHF')" class="btn-led-primary px-6 py-4 rounded-xl font-display text-xs uppercase tracking-[0.15em] font-extrabold">
+              Choisir cette formule
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="hairline-divider max-w-6xl mx-auto"></div>
+  <div class="led-beam-line max-w-6xl mx-auto"></div>
 
-  <!-- SECTION 4 : NOTRE MÉTHODE -->
+  <!-- SECTION 4 : NOTRE MÉTHODE (4 ÉTAPES) -->
   <section id="methode" class="py-24 sm:py-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
       <div class="text-center max-w-2xl mx-auto mb-16">
-        <span class="text-xs uppercase tracking-[0.24em] text-champagne font-medium">Accompagnement Client</span>
-        <h2 data-editable="steps_title" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold metallic-heading mt-3 mb-4">
-          Que se passe-t-il lorsque vous faites appel à nos services ?
+        <span class="font-display text-xs uppercase tracking-[0.22em] text-ledCyan font-bold">Protocole Atelier</span>
+        <h2 data-editable="method_title" class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold chrome-text mt-3 mb-4">
+          Notre Méthode en 4 Étapes
         </h2>
-        <p data-editable="steps_subtitle" class="text-sm sm:text-base text-muted font-light">
-          Un protocole clair, sans contrainte logistique, conçu autour de votre emploi du temps.
+        <p data-editable="method_subtitle" class="text-sm sm:text-base text-silver font-light">
+          Un accompagnement clé en main, soigné de la première prise de contact jusqu'à la remise des clés.
         </p>
       </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="atelier-card rounded-2xl p-7">
-          <span class="font-serif text-2xl text-champagne block mb-4">I.</span>
-          <h3 data-editable="step_1_title" class="font-serif text-xl font-semibold text-white mb-2">Visite &amp; conseil sur place gratuit</h3>
-          <p data-editable="step_1_desc" class="text-sm text-muted font-light leading-relaxed">
-            Déplacement d'un spécialiste pour examiner votre véhicule, échanger sur vos souhaits et établir un devis précis sans frais.
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="led-beam-border rounded-2xl p-7">
+          <div class="font-display text-2xl font-black text-ledCyan mb-4">01</div>
+          <h3 data-editable="m1_title" class="font-display text-lg font-bold text-white mb-2.5">Diagnostic &amp; Configuration</h3>
+          <p data-editable="m1_desc" class="text-sm text-silver font-light leading-relaxed">
+            Étude de votre modèle de véhicule, choix de la densité d'étoiles, des zones LED et validation du devis gratuit.
           </p>
         </div>
 
-        <div class="atelier-card rounded-2xl p-7">
-          <span class="font-serif text-2xl text-champagne block mb-4">II.</span>
-          <h3 data-editable="step_2_title" class="font-serif text-xl font-semibold text-white mb-2">Prise en charge gratuite &amp; disponible</h3>
-          <p data-editable="step_2_desc" class="text-sm text-muted font-light leading-relaxed">
-            Nous venons récupérer votre véhicule directement à votre domicile ou sur votre lieu de travail gratuitement.
+        <div class="led-beam-border rounded-2xl p-7">
+          <div class="font-display text-2xl font-black text-ledGold mb-4">02</div>
+          <h3 data-editable="m2_title" class="font-display text-lg font-bold text-white mb-2.5">Démontage soigné &amp; Protection</h3>
+          <p data-editable="m2_desc" class="text-sm text-silver font-light leading-relaxed">
+            Protection intégrale des sièges et plastiques, puis dépose délicate du ciel de toit et des panneaux avec outillage dédié.
           </p>
         </div>
 
-        <div class="atelier-card rounded-2xl p-7">
-          <span class="font-serif text-2xl text-champagne block mb-4">III.</span>
-          <h3 data-editable="step_3_title" class="font-serif text-xl font-semibold text-white mb-2">Planification transparente</h3>
-          <p data-editable="step_3_desc" class="text-sm text-muted font-light leading-relaxed">
-            Intervention rapide selon nos stocks disponibles, ou planification 1 à 3 semaines à l'avance uniquement en cas d'indisponibilité de stock fournisseur.
+        <div class="led-beam-border rounded-2xl p-7">
+          <div class="font-display text-2xl font-black text-rose-400 mb-4">03</div>
+          <h3 data-editable="m3_title" class="font-display text-lg font-bold text-white mb-2.5">Intégration &amp; Câblage invisible</h3>
+          <p data-editable="m3_desc" class="text-sm text-silver font-light leading-relaxed">
+            Perçage haute précision, pose des fibres optiques et guides LED, raccordement sécurisé sur fusible protégé sans fil visible.
           </p>
         </div>
 
-        <div class="atelier-card rounded-2xl p-7">
-          <span class="font-serif text-2xl text-champagne block mb-4">IV.</span>
-          <h3 data-editable="step_4_title" class="font-serif text-xl font-semibold text-white mb-2">Installation de nuit ou de jour</h3>
-          <p data-editable="step_4_desc" class="text-sm text-muted font-light leading-relaxed">
-            Selon vos disponibilités, nous réalisons la pose durant la nuit afin que votre voiture soit prête dès le lendemain matin, ou en journée.
-          </p>
-        </div>
-
-        <div class="atelier-card rounded-2xl p-7">
-          <span class="font-serif text-2xl text-champagne block mb-4">V.</span>
-          <h3 data-editable="step_5_title" class="font-serif text-xl font-semibold text-white mb-2">Contrôle &amp; paramétrage complet</h3>
-          <p data-editable="step_5_desc" class="text-sm text-muted font-light leading-relaxed">
-            Vérification individuelle de chaque fibre optique et réglage de l'application sur votre smartphone lors de la restitution.
-          </p>
-        </div>
-
-        <div class="atelier-card rounded-2xl p-7">
-          <span class="font-serif text-2xl text-champagne block mb-4">VI.</span>
-          <h3 data-editable="step_6_title" class="font-serif text-xl font-semibold text-white mb-2">1 an de garantie inclus</h3>
-          <p data-editable="step_6_desc" class="text-sm text-muted font-light leading-relaxed">
-            Votre installation est garantie 1 an (conditions applicables) avec un interlocuteur direct en Suisse et en France.
+        <div class="led-beam-border rounded-2xl p-7">
+          <div class="font-display text-2xl font-black text-emerald-400 mb-4">04</div>
+          <h3 data-editable="m4_title" class="font-display text-lg font-bold text-white mb-2.5">Contrôle qualité &amp; Livraison</h3>
+          <p data-editable="m4_desc" class="text-sm text-silver font-light leading-relaxed">
+            Test complet de chaque fibre, paramétrage de l'application sur votre téléphone et restitution avec garantie d'un an.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="hairline-divider max-w-6xl mx-auto"></div>
+  <div class="led-beam-line max-w-6xl mx-auto"></div>
 
-  <!-- SECTION 5 : RÉSERVATION & DEVIS EN LIGNE (CONNECTÉ WEB3FORMS) -->
+  <!-- SECTION 5 : FORMULAIRE DE RÉSERVATION & DEVIS (CONNECTÉ PAR E-MAIL VIA WEB3FORMS) -->
   <section id="devis" class="py-24 sm:py-28">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10">
       <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="text-xs uppercase tracking-[0.24em] text-champagne font-medium">Réservation Directe &amp; Estimation</span>
-        <h2 data-editable="quote_title" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold metallic-heading mt-3 mb-4">
-          Réservation &amp; Devis en Ligne
+        <span class="font-display text-xs uppercase tracking-[0.22em] text-ledCyan font-bold">Réservation &amp; Devis Gratuit</span>
+        <h2 data-editable="form_title" class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold chrome-text mt-3 mb-4">
+          Configurez Votre Projet
         </h2>
-        <p data-editable="quote_subtitle" class="text-sm sm:text-base text-muted font-light">
-          Composez votre configuration sur mesure, visualisez instantanément votre estimation en CHF et réservez directement votre créneau auprès de notre atelier.
+        <p data-editable="form_subtitle" class="text-sm sm:text-base text-silver font-light">
+          Remplissez le formulaire ci-dessous : votre demande est transmise instantanément à notre atelier et nous vous recontactons sous 24h.
         </p>
       </div>
 
-      <div class="atelier-card rounded-2xl p-6 sm:p-10">
-        <!-- Formulaire de réservation directe -->
-        <form id="quote-form" onsubmit="handleQuoteSubmit(event)" class="space-y-8">
-          <!-- Champ anti-spam Web3Forms invisible -->
+      <div class="led-beam-border rounded-2xl p-6 sm:p-10">
+        <!-- Formulaire Client -->
+        <form id="booking-form" onsubmit="submitBookingForm(event)" class="space-y-6">
           <input type="checkbox" id="botcheck" name="botcheck" class="hidden" style="display:none;" tabindex="-1" autocomplete="off" />
 
-          <!-- Étape 1 : Configuration sur mesure -->
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="clientName" class="block font-display text-xs uppercase tracking-wider text-chrome font-bold mb-2">Nom complet *</label>
+              <input type="text" id="clientName" required placeholder="Ex: Marc Dupont" class="w-full px-4 py-3.5 rounded-xl bg-carbon border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-ledCyan" />
+            </div>
+
+            <div>
+              <label for="clientPhone" class="block font-display text-xs uppercase tracking-wider text-chrome font-bold mb-2">Téléphone / WhatsApp *</label>
+              <input type="tel" id="clientPhone" required placeholder="Ex: +41 79 123 45 67" class="w-full px-4 py-3.5 rounded-xl bg-carbon border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-ledCyan" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="clientEmail" class="block font-display text-xs uppercase tracking-wider text-chrome font-bold mb-2">Adresse e-mail *</label>
+              <input type="email" id="clientEmail" required placeholder="votre.email@exemple.ch" class="w-full px-4 py-3.5 rounded-xl bg-carbon border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-ledCyan" />
+            </div>
+
+            <div>
+              <label for="vehicleModel" class="block font-display text-xs uppercase tracking-wider text-chrome font-bold mb-2">Marque &amp; Modèle du véhicule *</label>
+              <input type="text" id="vehicleModel" required placeholder="Ex: Porsche Cayman, Audi RS3, BMW M3..." class="w-full px-4 py-3.5 rounded-xl bg-carbon border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-ledCyan" />
+            </div>
+          </div>
+
           <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <label class="text-xs uppercase tracking-[0.18em] text-champagne font-semibold">1. Configuration de votre véhicule</label>
-              <span class="text-[11px] text-muted">Cumulez les options ou choisissez l'Offre Combinée</span>
-            </div>
-
-            <!-- Option Offre Combinée Spéciale -->
-            <label class="block cursor-pointer mb-5">
-              <input type="checkbox" id="comboPackToggle" onchange="toggleComboPack()" class="peer sr-only" />
-              <div class="p-4 sm:p-5 rounded-xl bg-obsidian border border-white/12 peer-checked:border-champagne peer-checked:bg-champagne/10 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-start sm:items-center gap-3.5">
-                  <div id="comboCheckIndicator" class="w-5 h-5 mt-0.5 sm:mt-0 rounded border border-white/25 flex items-center justify-center text-xs text-obsidian font-bold shrink-0"></div>
-                  <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="text-sm font-semibold text-white">Offre Combinée : 400 Étoiles + Pack Intégral LED</span>
-                      <span class="px-2 py-0.5 rounded bg-champagne/20 text-champagne text-[10px] uppercase tracking-wider font-semibold">Tarif Privilège</span>
-                    </div>
-                    <p class="text-xs text-muted mt-0.5">Inclut le ciel étoilé 400 brins + éclairage LED Pieds, Portières &amp; Cockpit</p>
-                  </div>
-                </div>
-                <span class="font-serif text-xl sm:text-2xl font-semibold text-champagne shrink-0">550.- CHF</span>
-              </div>
-            </label>
-
-            <!-- Sélecteurs individuels Ciel Étoilé + Pack LED -->
-            <div id="individualSelectors" class="grid sm:grid-cols-2 gap-5 transition-opacity">
-              <div>
-                <label for="starlightSelect" class="block text-xs uppercase tracking-[0.15em] text-aluminum font-medium mb-2">Ciel Étoilé Fibre Optique</label>
-                <select id="starlightSelect" onchange="calculateEstimate()" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/12 text-white text-sm focus:outline-none focus:border-champagne">
-                  <option value="0" data-label="Aucun ciel étoilé" data-prefix="">Aucun (sans ciel étoilé)</option>
-                  <option value="300" data-label="250 – 300 Étoiles (300.- CHF)" data-prefix="" selected>250 – 300 Étoiles — 300.- CHF</option>
-                  <option value="400" data-label="450 Étoiles (400.- CHF)" data-prefix="">450 Étoiles — 400.- CHF</option>
-                  <option value="500" data-label="600 Étoiles (500.- CHF)" data-prefix="">600 Étoiles — 500.- CHF</option>
-                  <option value="600" data-label="800 Étoiles (600.- CHF)" data-prefix="">800 Étoiles — 600.- CHF</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="ledSelect" class="block text-xs uppercase tracking-[0.15em] text-aluminum font-medium mb-2">Éclairage d'Ambiance LED</label>
-                <select id="ledSelect" onchange="calculateEstimate()" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/12 text-white text-sm focus:outline-none focus:border-champagne">
-                  <option value="0" data-label="Aucun pack LED" data-prefix="" selected>Aucun (sans pack LED)</option>
-                  <option value="90" data-label="Pack Avant (dès 90.- CHF)" data-prefix="Dès ">Pack Avant (Tableau de bord + Console) — dès 90.- CHF</option>
-                  <option value="190" data-label="Pack Ambiance (dès 190.- CHF)" data-prefix="Dès ">Pack Ambiance (Avant + Portières) — dès 190.- CHF</option>
-                  <option value="290" data-label="Pack Intégral (dès 290.- CHF)" data-prefix="Dès ">Pack Intégral (Cockpit, Portières &amp; Pieds) — dès 290.- CHF</option>
-                  <option value="390" data-label="Pack Premium (dès 390.- CHF)" data-prefix="Dès ">Pack Premium (+ Aérateurs turbine) — dès 390.- CHF</option>
-                </select>
-              </div>
-            </div>
+            <label for="serviceSelect" class="block font-display text-xs uppercase tracking-wider text-chrome font-bold mb-2">Prestation souhaitée *</label>
+            <select id="serviceSelect" required class="w-full px-4 py-3.5 rounded-xl bg-carbon border border-white/15 text-white text-sm focus:outline-none focus:border-ledCyan">
+              <option value="Offre Combinée Signature : 400 Étoiles + Pack Intégral LED — 550.- CHF" selected>Offre Combinée Signature : 400 Étoiles + Pack Intégral LED — 550.- CHF</option>
+              <option value="Ciel Étoilé 200 Étoiles — 300.- CHF">Ciel Étoilé 200 Étoiles — 300.- CHF</option>
+              <option value="Ciel Étoilé 400 Étoiles — 420.- CHF">Ciel Étoilé 400 Étoiles — 420.- CHF</option>
+              <option value="Ciel Étoilé 600 Étoiles — 520.- CHF">Ciel Étoilé 600 Étoiles — 520.- CHF</option>
+              <option value="Ciel Étoilé 800 Étoiles + Étoiles filantes — 600.- CHF">Ciel Étoilé 800 Étoiles + Étoiles filantes — 600.- CHF</option>
+              <option value="Éclairage LED Pack Pieds — 90.- CHF">Éclairage LED Pack Pieds — 90.- CHF</option>
+              <option value="Éclairage LED Pack Portières & Tableau de bord — 240.- CHF">Éclairage LED Pack Portières &amp; Tableau de bord — 240.- CHF</option>
+              <option value="Pack Intégral LED — 390.- CHF">Pack Intégral LED — 390.- CHF</option>
+              <option value="Configuration Sur-Mesure (Devis personnalisé)">Configuration Sur-Mesure (Devis personnalisé)</option>
+            </select>
           </div>
 
-          <!-- Étape 2 : Véhicule & Logistique -->
-          <div class="pt-6 border-t border-white/[0.08] space-y-5">
-            <label class="block text-xs uppercase tracking-[0.18em] text-champagne font-semibold">2. Votre véhicule &amp; logistique</label>
-
-            <div class="grid sm:grid-cols-3 gap-5">
-              <div class="sm:col-span-2">
-                <label for="vehicleInfo" class="block text-xs uppercase tracking-[0.15em] text-aluminum font-medium mb-2">Marque &amp; modèle du véhicule *</label>
-                <input type="text" id="vehicleInfo" required placeholder="Ex: Mercedes Classe C, Audi RS3, BMW X5..." class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/12 text-white placeholder-neutral-600 text-sm focus:outline-none focus:border-champagne" />
-              </div>
-
-              <div>
-                <label for="vehicleYear" class="block text-xs uppercase tracking-[0.15em] text-aluminum font-medium mb-2">Année *</label>
-                <input type="text" id="vehicleYear" required placeholder="Ex: 2022" maxlength="4" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/12 text-white placeholder-neutral-600 text-sm focus:outline-none focus:border-champagne" />
-              </div>
-            </div>
-
-            <!-- Logistique préférée -->
+          <div class="grid sm:grid-cols-2 gap-5">
             <div>
-              <label class="block text-xs uppercase tracking-[0.15em] text-aluminum font-medium mb-2.5">Logistique souhaitée *</label>
-              <div class="grid sm:grid-cols-3 gap-3.5">
-                <label class="cursor-pointer">
-                  <input type="radio" name="logisticsPref" value="Prise en charge gratuite du véhicule" class="peer sr-only" checked />
-                  <div class="p-3.5 rounded-xl bg-obsidian border border-white/10 peer-checked:border-champagne peer-checked:bg-champagne/10 transition h-full">
-                    <div class="text-xs sm:text-sm font-semibold text-white">Prise en charge gratuite</div>
-                    <div class="text-[11px] text-muted mt-1">Enlèvement à domicile ou travail</div>
-                  </div>
-                </label>
-
-                <label class="cursor-pointer">
-                  <input type="radio" name="logisticsPref" value="Visite conseil gratuite sur place" class="peer sr-only" />
-                  <div class="p-3.5 rounded-xl bg-obsidian border border-white/10 peer-checked:border-champagne peer-checked:bg-champagne/10 transition h-full">
-                    <div class="text-xs sm:text-sm font-semibold text-white">Visite conseil gratuite</div>
-                    <div class="text-[11px] text-muted mt-1">Analyse sur place avant pose</div>
-                  </div>
-                </label>
-
-                <label class="cursor-pointer">
-                  <input type="radio" name="logisticsPref" value="Dépôt à l'atelier" class="peer sr-only" />
-                  <div class="p-3.5 rounded-xl bg-obsidian border border-white/10 peer-checked:border-champagne peer-checked:bg-champagne/10 transition h-full">
-                    <div class="text-xs sm:text-sm font-semibold text-white">Dépôt à l'atelier</div>
-                    <div class="text-[11px] text-muted mt-1">Rendez-vous direct sur site</div>
-                  </div>
-                </label>
-              </div>
-            </div>
-
-            <!-- Planning & Localisation -->
-            <div class="grid sm:grid-cols-2 gap-5">
-              <div>
-                <label for="schedulePref" class="block text-xs uppercase tracking-[0.15em] text-aluminum font-medium mb-2">Créneau d'installation</label>
-                <select id="schedulePref" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/12 text-white text-sm focus:outline-none focus:border-champagne">
-                  <option value="Installation de nuit (prêt le lendemain)">Installation de nuit — prêt le lendemain</option>
-                  <option value="Installation de jour">Installation de jour</option>
-                  <option value="Flexible (de jour ou de nuit)">Flexible (selon disponibilités)</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="preferredDate" class="block text-xs uppercase tracking-[0.15em] text-aluminum font-medium mb-2">Date ou période souhaitée</label>
-                <input type="text" id="preferredDate" placeholder="Ex: Semaine prochaine, Samedi matin, 15/01..." class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/12 text-white placeholder-neutral-600 text-sm focus:outline-none focus:border-champagne" />
-              </div>
-            </div>
-
-            <div class="grid sm:grid-cols-3 gap-5">
-              <div>
-                <label for="countrySelect" class="block text-xs uppercase tracking-[0.15em] text-aluminum font-medium mb-2">Pays *</label>
-                <select id="countrySelect" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/12 text-white text-sm focus:outline-none focus:border-champagne">
-                  <option value="Suisse">Suisse</option>
-                  <option value="France">France</option>
-                </select>
-              </div>
-
-              <div class="sm:col-span-2">
-                <label for="cityInput" class="block text-xs uppercase tracking-[0.15em] text-aluminum font-medium mb-2">Ville / Canton *</label>
-                <input type="text" id="cityInput" required placeholder="Ex: Genève, Lausanne, Neuchâtel, Lyon, Annecy..." class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/12 text-white placeholder-neutral-600 text-sm focus:outline-none focus:border-champagne" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Étape 3 : Coordonnées client -->
-          <div class="pt-6 border-t border-white/[0.08] space-y-5">
-            <label class="block text-xs uppercase tracking-[0.18em] text-champagne font-semibold">3. Vos coordonnées pour la confirmation</label>
-
-            <div class="grid sm:grid-cols-3 gap-5">
-              <div>
-                <label for="clientName" class="block text-xs uppercase tracking-[0.15em] text-aluminum font-medium mb-2">Nom complet *</label>
-                <input type="text" id="clientName" required placeholder="Prénom &amp; Nom" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/12 text-white placeholder-neutral-600 text-sm focus:outline-none focus:border-champagne" />
-              </div>
-
-              <div>
-                <label for="clientPhone" class="block text-xs uppercase tracking-[0.15em] text-aluminum font-medium mb-2">Téléphone / WhatsApp *</label>
-                <input type="tel" id="clientPhone" required placeholder="+41 79 000 00 00" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/12 text-white placeholder-neutral-600 text-sm focus:outline-none focus:border-champagne" />
-              </div>
-
-              <div>
-                <label for="clientEmail" class="block text-xs uppercase tracking-[0.15em] text-aluminum font-medium mb-2">Email *</label>
-                <input type="email" id="clientEmail" required placeholder="vous@exemple.ch" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/12 text-white placeholder-neutral-600 text-sm focus:outline-none focus:border-champagne" />
-              </div>
+              <label for="clientCity" class="block font-display text-xs uppercase tracking-wider text-chrome font-bold mb-2">Ville / Canton *</label>
+              <input type="text" id="clientCity" required placeholder="Ex: Neuchâtel, Lausanne, Genève, Lyon..." class="w-full px-4 py-3.5 rounded-xl bg-carbon border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-ledCyan" />
             </div>
 
             <div>
-              <label for="clientNotes" class="block text-xs uppercase tracking-[0.15em] text-aluminum font-medium mb-2">Précisions sur le véhicule (toit panoramique, ciel de toit alcantara, étoiles filantes...)</label>
-              <textarea id="clientNotes" rows="2" placeholder="Indiquez toute précision utile à l'atelier..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/12 text-white placeholder-neutral-600 text-sm focus:outline-none focus:border-champagne"></textarea>
+              <label for="preferredSlot" class="block font-display text-xs uppercase tracking-wider text-chrome font-bold mb-2">Créneau préféré *</label>
+              <select id="preferredSlot" required class="w-full px-4 py-3.5 rounded-xl bg-carbon border border-white/15 text-white text-sm focus:outline-none focus:border-ledCyan">
+                <option value="Jour (en journée)">Jour (en journée)</option>
+                <option value="Soir / Nuit (prêt le lendemain matin)">Soir / Nuit (prêt le lendemain matin)</option>
+                <option value="Week-end">Week-end</option>
+              </select>
             </div>
           </div>
 
-          <!-- Message d'erreur réseau éventuel -->
-          <div id="quote-error-banner" class="hidden p-4 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-200 text-xs sm:text-sm"></div>
+          <div>
+            <label for="clientMessage" class="block font-display text-xs uppercase tracking-wider text-chrome font-bold mb-2">Message / Options (étoiles filantes, couleur fibre, toit panoramique...)</label>
+            <textarea id="clientMessage" rows="3" placeholder="Précisez vos envies ou disponibilités..." class="w-full px-4 py-3.5 rounded-xl bg-carbon border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-ledCyan"></textarea>
+          </div>
 
-          <!-- Total estimé en direct & Soumission -->
-          <div class="p-6 rounded-xl bg-obsidian border border-champagne/35 flex flex-col sm:flex-row items-center justify-between gap-5">
-            <div class="text-center sm:text-left">
-              <span class="text-[11px] uppercase tracking-[0.2em] text-muted block">Estimation totale • Devis &amp; visite conseil gratuits</span>
-              <div class="flex items-baseline justify-center sm:justify-start gap-2.5 mt-1">
-                <span id="estimate-amount" class="font-serif text-3xl sm:text-4xl font-semibold text-champagne">300.- CHF</span>
-                <span class="text-xs text-muted">Garantie 1 an incluse*</span>
-              </div>
-              <p id="estimate-breakdown" class="text-xs text-aluminum/80 mt-1">250 – 300 Étoiles (300.- CHF)</p>
-            </div>
+          <div id="form-error-box" class="hidden p-4 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs sm:text-sm"></div>
 
-            <button type="submit" id="quote-submit-btn" class="w-full sm:w-auto px-8 py-4 rounded-lg bg-champagne hover:bg-champagneLight disabled:opacity-60 disabled:cursor-not-allowed text-obsidian text-xs uppercase tracking-[0.18em] font-semibold transition shadow-lg">
-              Confirmer ma demande
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-silver text-center sm:text-left">
+              Devis &amp; conseil 100 % gratuits • Garantie 1 an incluse
+            </p>
+            <button type="submit" id="submit-booking-btn" class="btn-led-primary w-full sm:w-auto px-8 py-4 rounded-xl font-display text-xs uppercase tracking-[0.16em] font-extrabold">
+              Envoyer ma demande
             </button>
           </div>
         </form>
 
-        <!-- Écran de confirmation directe sur le site -->
-        <div id="direct-confirmation-panel" class="hidden space-y-6">
-          <div class="text-center pb-6 border-b border-white/10">
-            <div class="w-14 h-14 rounded-full border border-champagne bg-champagne/10 text-champagne flex items-center justify-center text-xl mx-auto mb-4">
-              ✓
-            </div>
-            <span class="text-[11px] uppercase tracking-[0.22em] text-champagne font-semibold block mb-1">Demande transmise à l'atelier</span>
-            <h3 class="font-serif text-3xl font-semibold text-white">Réservation Enregistrée</h3>
-            <p class="text-sm text-muted font-light mt-2 max-w-xl mx-auto">
-              Votre dossier a bien été envoyé par e-mail à l'atelier. Un conseiller <strong class="text-white font-medium">SKYLED AUTO</strong> vous recontactera sous <strong class="text-champagne font-medium">24h</strong> par téléphone ou WhatsApp pour valider les détails techniques et votre créneau.
+        <!-- Écran de Confirmation après envoi réussi -->
+        <div id="confirmation-view" class="hidden space-y-6 text-center">
+          <div class="w-16 h-16 rounded-full bg-ledCyan/15 border-2 border-ledCyan text-ledCyan flex items-center justify-center text-2xl font-bold mx-auto shadow-[0_0_25px_rgba(0,229,255,0.35)]">
+            ✓
+          </div>
+          <div>
+            <span class="font-display text-xs uppercase tracking-[0.2em] text-ledCyan font-bold">Demande Envoyée avec Succès</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">Merci pour votre confiance !</h3>
+            <p class="text-sm text-silver mt-2 max-w-lg mx-auto">
+              Votre demande a bien été transmise par e-mail à l'atelier <strong class="text-white">SKYLED AUTO</strong>. Nous vous recontactons très rapidement pour confirmer votre créneau.
             </p>
-            <div class="inline-flex items-center gap-2.5 mt-4 px-4 py-2 rounded-lg bg-obsidian border border-champagne/40">
-              <span class="text-[11px] uppercase tracking-widest text-muted">Référence dossier :</span>
-              <span id="booking-ref-display" class="font-mono text-sm font-semibold text-champagne"></span>
-            </div>
           </div>
 
-          <!-- Récapitulatif structuré -->
-          <div id="booking-receipt-card" class="p-6 rounded-xl bg-obsidian border border-white/10 space-y-4 text-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.07]">
-              <span class="text-xs uppercase tracking-[0.18em] text-champagne font-semibold">Récapitulatif de votre configuration</span>
-              <span id="receipt-date" class="text-xs text-muted"></span>
-            </div>
-
-            <div class="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm">
-              <div>
-                <span class="text-muted block text-xs">Client</span>
-                <span id="receipt-client" class="text-white font-medium"></span>
-              </div>
-              <div>
-                <span class="text-muted block text-xs">Contact</span>
-                <span id="receipt-contact" class="text-white font-medium"></span>
-              </div>
-              <div>
-                <span class="text-muted block text-xs">Véhicule</span>
-                <span id="receipt-vehicle" class="text-white font-medium"></span>
-              </div>
-              <div>
-                <span class="text-muted block text-xs">Localisation</span>
-                <span id="receipt-location" class="text-white font-medium"></span>
-              </div>
-              <div>
-                <span class="text-muted block text-xs">Logistique</span>
-                <span id="receipt-logistics" class="text-aluminum"></span>
-              </div>
-              <div>
-                <span class="text-muted block text-xs">Créneau souhaité</span>
-                <span id="receipt-schedule" class="text-aluminum"></span>
-              </div>
-            </div>
-
-            <div class="pt-3 border-t border-white/[0.07]">
-              <span class="text-muted block text-xs mb-1">Prestations sélectionnées</span>
-              <p id="receipt-config" class="text-white font-medium"></p>
-              <p id="receipt-notes" class="text-xs text-muted mt-1"></p>
-            </div>
-
-            <div class="pt-3 border-t border-white/[0.07] flex items-center justify-between">
-              <span class="text-xs uppercase tracking-widest text-muted">Estimation totale</span>
-              <span id="receipt-total" class="font-serif text-2xl font-semibold text-champagne"></span>
-            </div>
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-carbon border border-ledCyan/40">
+            <span class="text-xs text-silver">Référence :</span>
+            <span id="confirm-ref" class="font-mono text-sm font-bold text-ledCyan"></span>
           </div>
 
-          <!-- Actions post-réservation -->
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-            <button type="button" onclick="printBookingReceipt()" class="w-full sm:w-auto px-6 py-3.5 rounded-lg bg-graphite hover:bg-white/10 border border-white/15 text-aluminum text-xs uppercase tracking-[0.15em] font-medium transition">
-              Imprimer / Télécharger le récapitulatif
-            </button>
-            <button type="button" onclick="resetBookingFormView()" class="w-full sm:w-auto px-6 py-3.5 rounded-lg bg-champagne hover:bg-champagneLight text-obsidian text-xs uppercase tracking-[0.15em] font-semibold transition">
-              Faire une nouvelle demande
+          <div id="confirm-summary" class="text-left p-5 rounded-xl bg-carbon border border-white/10 space-y-2 text-xs sm:text-sm"></div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+            <a id="whatsapp-share-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-hollyGreen hover:brightness-110 text-white font-display text-xs uppercase tracking-[0.14em] font-bold transition">
+              Partager sur WhatsApp
+            </a>
+            <button type="button" onclick="resetBookingForm()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-steel hover:bg-white/10 border border-white/15 text-chrome font-display text-xs uppercase tracking-[0.14em] font-bold transition">
+              Nouvelle demande
             </button>
           </div>
         </div>
@@ -786,689 +765,678 @@
     </div>
   </section>
 
-  <!-- PIED DE PAGE (sans aucun bouton d'administration visible pour les clients) -->
-  <footer class="border-t border-white/[0.08] bg-charcoal/70 py-14">
+  <!-- PIED DE PAGE (100% propre, aucun bouton admin visible) -->
+  <footer class="border-t border-white/[0.08] bg-obsidian/90 py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
       <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-        <div class="text-center md:text-left">
-          <span data-editable="footer_brand" class="text-base font-semibold tracking-[0.22em] text-white">SKYLED AUTO</span>
-          <p data-editable="footer_desc" class="text-xs text-muted mt-1.5">
-            Atelier sur-mesure d'éclairage d'ambiance LED &amp; ciels étoilés • Suisse &amp; France
-          </p>
+        <div class="flex items-center gap-3.5">
+          <img id="footer-profile-logo" src="" alt="SKYLED AUTO" class="w-10 h-10 rounded-full object-cover border border-white/25" />
+          <div>
+            <span data-editable="footer_brand" class="font-display text-sm font-extrabold tracking-[0.18em] text-white block">SKYLED AUTO</span>
+            <span data-editable="footer_zone" class="text-xs text-silver">Éclairage d'ambiance LED &amp; Ciels étoilés • Suisse &amp; France</span>
+          </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-center gap-3 text-xs">
-          <span data-editable="footer_insta" class="px-4 py-2 rounded-lg bg-obsidian border border-white/10 text-champagne font-medium">
-            Instagram : @skyledauto.ch
-          </span>
+        <div class="text-xs text-silver text-center md:text-right">
+          <span data-editable="footer_copy">© 2026 SKYLED AUTO — Tous droits réservés • Suisse &amp; France</span>
         </div>
-      </div>
-      <div class="mt-8 pt-6 border-t border-white/[0.05] text-center text-xs text-neutral-500">
-        <span data-editable="footer_legal">© SKYLED AUTO — Plus de 4 ans d'expérience • 1 an de garantie (conditions applicables).</span>
       </div>
     </div>
   </footer>
 
-  <!-- MODAL CONNEXION PROPRIÉTAIRE (ACCÈS PROTÉGÉ PAR CODE PIN) -->
-  <div id="admin-auth-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="atelier-card rounded-2xl max-w-md w-full bg-charcoal border-champagne/40 p-7">
+  <!-- MODAL CONNEXION PROPRIÉTAIRE (ACCÈS CACHÉ PROTÉGÉ PAR PIN) -->
+  <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="led-beam-border rounded-2xl max-w-md w-full bg-obsidian border-ledCyan/50 p-7">
       <div class="flex items-center justify-between mb-4">
-        <span class="text-[11px] uppercase tracking-[0.22em] text-champagne font-semibold">Espace Propriétaire</span>
-        <button onclick="closeAdminAuthModal()" class="p-2 rounded-lg bg-graphite hover:bg-white/10 text-aluminum text-xs">✕</button>
+        <span class="font-display text-[11px] uppercase tracking-[0.2em] text-ledCyan font-bold">Accès Propriétaire</span>
+        <button onclick="closePinAuthModal()" class="p-2 rounded-lg bg-steel hover:bg-white/10 text-chrome text-xs">✕</button>
       </div>
-      <h3 class="font-serif text-2xl font-semibold text-white mb-2">Accès Atelier Sécurisé</h3>
-      <p class="text-xs text-muted mb-5 leading-relaxed">
-        Saisissez votre code PIN administrateur pour activer l'édition en direct et consulter les paramètres.
-      </p>
-      <form onsubmit="verifyAdminPin(event)" class="space-y-4">
-        <div>
-          <label for="admin-pin-input" class="sr-only">Code PIN</label>
-          <input type="password" id="admin-pin-input" required placeholder="Code PIN" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 text-white text-center tracking-[0.35em] font-mono text-base focus:outline-none focus:border-champagne" />
-          <p id="admin-pin-error" class="hidden text-xs text-rose-400 mt-2 text-center">Code PIN incorrect.</p>
-        </div>
-        <button type="submit" class="w-full py-3.5 rounded-lg bg-champagne hover:bg-champagneLight text-obsidian text-xs uppercase tracking-[0.18em] font-semibold transition">
-          Déverrouiller l'atelier
+      <h3 class="font-display text-xl font-extrabold text-white mb-2">Espace Atelier Sécurisé</h3>
+      <p class="text-xs text-silver mb-5">Entrez votre code PIN administrateur pour activer l'édition du site.</p>
+      <form onsubmit="submitAdminPin(event)" class="space-y-4">
+        <input type="password" id="pin-auth-input" required placeholder="Code PIN" class="w-full px-4 py-3.5 rounded-xl bg-carbon border border-white/15 text-white text-center tracking-[0.35em] font-mono text-base focus:outline-none focus:border-ledCyan" />
+        <p id="pin-auth-error" class="hidden text-xs text-rose-400 text-center">Code PIN incorrect.</p>
+        <button type="submit" class="btn-led-primary w-full py-3.5 rounded-xl font-display text-xs uppercase tracking-[0.16em] font-extrabold">
+          Déverrouiller
         </button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL PARAMÈTRES PIN & WEB3FORMS -->
-  <div id="admin-settings-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="atelier-card rounded-2xl max-w-md w-full bg-charcoal border-champagne/40 p-7">
+  <!-- MODAL PERSONNALISATION DU LOGO DE PROFIL (ADMIN) -->
+  <div id="admin-logo-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="led-beam-border rounded-2xl max-w-md w-full bg-obsidian border-ledCyan/50 p-7">
       <div class="flex items-center justify-between mb-4">
-        <span class="text-[11px] uppercase tracking-[0.22em] text-champagne font-semibold">Configuration Atelier</span>
-        <button onclick="closeAdminSettingsModal()" class="p-2 rounded-lg bg-graphite hover:bg-white/10 text-aluminum text-xs">✕</button>
+        <span class="font-display text-[11px] uppercase tracking-[0.2em] text-ledCyan font-bold">Logo de Profil</span>
+        <button onclick="closeLogoModal()" class="p-2 rounded-lg bg-steel hover:bg-white/10 text-chrome text-xs">✕</button>
       </div>
-      <h3 class="font-serif text-2xl font-semibold text-white mb-2">Code PIN &amp; Clé E-mail</h3>
-      <p class="text-xs text-muted mb-5 leading-relaxed">
-        Modifiez votre code PIN administrateur ou votre clé d'accès Web3Forms pour la réception des devis par e-mail.
+      <h3 class="font-display text-xl font-extrabold text-white mb-2">Image du Logo de Profil</h3>
+      <p class="text-xs text-silver mb-4 leading-relaxed">
+        Si vous avez ajouté <code class="text-ledCyan">logo-noel.jpg</code> sur votre GitHub, il s'affiche automatiquement. Vous pouvez aussi importer une photo depuis votre appareil ou coller un lien ci-dessous :
       </p>
-      <form onsubmit="saveAdminSettings(event)" class="space-y-4">
+      <form onsubmit="saveCustomLogo(event)" class="space-y-4">
         <div>
-          <label for="new-pin-input" class="block text-xs uppercase tracking-wider text-aluminum mb-1.5">Code PIN (min. 4 caractères)</label>
-          <input type="password" id="new-pin-input" minlength="4" placeholder="Laisser vide pour conserver l'actuel" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white font-mono text-sm focus:outline-none focus:border-champagne" />
+          <label class="block text-xs text-chrome font-semibold mb-1.5">Choisir une photo depuis votre appareil :</label>
+          <input type="file" accept="image/*" onchange="handleLogoFileUpload(event)" class="w-full text-xs text-silver file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-steel file:text-white hover:file:bg-white/20 cursor-pointer" />
         </div>
         <div>
-          <label for="web3forms-key-input" class="block text-xs uppercase tracking-wider text-aluminum mb-1.5">Clé Web3Forms (Access Key)</label>
-          <input type="text" id="web3forms-key-input" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white font-mono text-xs focus:outline-none focus:border-champagne" />
+          <label for="custom-logo-url" class="block text-xs text-chrome font-semibold mb-1.5">Ou chemin / URL de l'image :</label>
+          <input type="text" id="custom-logo-url" placeholder="logo-noel.jpg" class="w-full px-4 py-3 rounded-xl bg-carbon border border-white/15 text-white font-mono text-xs focus:outline-none focus:border-ledCyan" />
         </div>
-        <button type="submit" class="w-full py-3.5 rounded-lg bg-champagne hover:bg-champagneLight text-obsidian text-xs uppercase tracking-[0.18em] font-semibold transition">
-          Enregistrer les paramètres
+        <div class="flex gap-2">
+          <button type="button" onclick="resetCustomLogo()" class="flex-1 py-3 rounded-xl bg-steel hover:bg-white/10 text-chrome text-xs font-bold">
+            Emblème Noël par défaut
+          </button>
+          <button type="submit" class="btn-led-primary flex-1 py-3 rounded-xl font-display text-xs uppercase tracking-wider font-extrabold">
+            Appliquer
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CHANGER LE CODE PIN (ADMIN) -->
+  <div id="admin-change-pin-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="led-beam-border rounded-2xl max-w-md w-full bg-obsidian border-ledCyan/50 p-7">
+      <div class="flex items-center justify-between mb-4">
+        <span class="font-display text-[11px] uppercase tracking-[0.2em] text-ledCyan font-bold">Sécurité</span>
+        <button onclick="closePinModal()" class="p-2 rounded-lg bg-steel hover:bg-white/10 text-chrome text-xs">✕</button>
+      </div>
+      <h3 class="font-display text-xl font-extrabold text-white mb-2">Modifier le Code PIN</h3>
+      <form onsubmit="saveNewPin(event)" class="space-y-4 mt-4">
+        <input type="password" id="new-admin-pin" minlength="4" required placeholder="Nouveau code PIN (min. 4 chiffres)" class="w-full px-4 py-3.5 rounded-xl bg-carbon border border-white/15 text-white text-center font-mono text-base focus:outline-none focus:border-ledCyan" />
+        <button type="submit" class="btn-led-primary w-full py-3.5 rounded-xl font-display text-xs uppercase tracking-[0.16em] font-extrabold">
+          Enregistrer le nouveau PIN
         </button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL DEMANDES LOCALES (ADMIN) -->
+  <!-- MODAL DEMANDES REÇUES (SAUVEGARDE LOCALE ADMIN) -->
   <div id="leads-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="atelier-card rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col bg-charcoal border-champagne/30">
+    <div class="led-beam-border rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col bg-obsidian border-ledCyan/40">
       <div class="p-6 border-b border-white/10 flex items-center justify-between">
         <div>
-          <h3 class="font-serif text-2xl font-semibold text-white">Demandes enregistrées sur cet appareil</h3>
-          <p class="text-xs text-muted mt-0.5">Toutes les demandes clients sont également envoyées directement dans votre boîte e-mail via Web3Forms</p>
+          <h3 class="font-display text-xl font-extrabold text-white">Demandes enregistrées localement</h3>
+          <p class="text-xs text-silver mt-0.5">Toutes les demandes clients sont envoyées en temps réel sur votre e-mail via Web3Forms.</p>
         </div>
-        <button onclick="closeLeadsModal()" class="p-2.5 rounded-lg bg-graphite hover:bg-white/10 text-aluminum text-xs">✕</button>
+        <button onclick="closeLeadsModal()" class="p-2 rounded-lg bg-steel hover:bg-white/10 text-chrome text-xs">✕</button>
       </div>
-      <div id="leads-list-container" class="p-6 overflow-y-auto space-y-4 flex-1"></div>
-      <div class="p-4 border-t border-white/10 flex flex-wrap justify-between items-center gap-3">
-        <button onclick="clearAllLeads()" class="text-xs text-rose-400 hover:underline">Vider l'historique local</button>
-        <button onclick="closeLeadsModal()" class="px-5 py-2 rounded-lg bg-graphite hover:bg-white/10 text-white text-xs font-medium">Fermer</button>
+      <div id="leads-list" class="p-6 overflow-y-auto space-y-4 flex-1"></div>
+      <div class="p-4 border-t border-white/10 flex justify-between items-center">
+        <button onclick="clearLocalLeads()" class="text-xs text-rose-400 hover:underline">Vider l'historique local</button>
+        <button onclick="closeLeadsModal()" class="px-5 py-2 rounded-lg bg-steel hover:bg-white/10 text-white text-xs font-semibold">Fermer</button>
       </div>
     </div>
   </div>
 
-  <!-- NOTIFICATION DISCRÈTE -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 px-5 py-3 rounded-lg bg-charcoal border border-champagne/60 text-white text-xs tracking-wide font-medium shadow-2xl hidden"></div>
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-5 py-3 rounded-xl bg-obsidian border border-ledCyan/60 text-white text-xs font-medium shadow-2xl"></div>
 
   <script>
-    const STORAGE_CONTENT_KEY = 'skyled_auto_luxury_content_v3';
-    const STORAGE_LEADS_KEY = 'skyled_auto_leads_v4';
-    const STORAGE_PIN_KEY = 'skyled_auto_admin_pin_v1';
-    const STORAGE_WEB3FORMS_KEY = 'skyled_auto_web3forms_key_v1';
-
-    const DEFAULT_ADMIN_PIN = '2026';
-    const DEFAULT_WEB3FORMS_KEY = '24a3f246-3a30-40a2-8d1d-06bfb1c543c8';
+    const WEB3FORMS_ACCESS_KEY = '24a3f246-3a30-40a2-8d1d-06bfb1c543c8';
+    const KEY_CONTENT = 'skyled_xmas_content_v3';
+    const KEY_LEADS = 'skyled_xmas_leads_v3';
+    const KEY_PIN = 'skyled_xmas_pin_v3';
+    const KEY_LOGO = 'skyled_xmas_logo_v3';
+    const DEFAULT_PIN = '2026';
 
     let isEditMode = false;
-    let defaultContentSnapshot = {};
-    let lastSubmittedLead = null;
-    let logoClickCount = 0;
+    let defaultSnapshot = {};
+    let logoClicks = 0;
     let logoClickTimer = null;
 
+    /* Emblème vectoriel haute précision reproduisant fidèlement votre logo Noël SKYLED AUTO :
+       - Fond carbone noir + anneau chrome argenté avec neige et glaçons
+       - Bonnet de Noël rouge avec bordure fourrure blanche et pompon en haut à gauche + feuilles de houx et baies rouges
+       - Ciel étoilé nocturne + faisceau LED lumineux cyan -> or -> magenta
+       - Silhouette coupé sport argenté (Porsche Cayman) avec phares LED cyan et néon sous châssis
+       - Flocons dorés & typographie SKYLED AUTO */
+    const EMBEDDED_XMAS_LOGO_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+        <defs>
+          <radialGradient id="bgCarbon" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#141926"/>
+            <stop offset="65%" stop-color="#090B10"/>
+            <stop offset="100%" stop-color="#050608"/>
+          </radialGradient>
+          <linearGradient id="chromeRing" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="30%" stop-color="#CBD5E1"/>
+            <stop offset="60%" stop-color="#64748B"/>
+            <stop offset="85%" stop-color="#F8FAFC"/>
+            <stop offset="100%" stop-color="#94A3B8"/>
+          </linearGradient>
+          <linearGradient id="ledArc" x1="15%" y1="65%" x2="88%" y2="25%">
+            <stop offset="0%" stop-color="#00E5FF"/>
+            <stop offset="48%" stop-color="#FBBF24"/>
+            <stop offset="100%" stop-color="#F43F5E"/>
+          </linearGradient>
+          <linearGradient id="coupeBody" x1="15%" y1="30%" x2="85%" y2="75%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="42%" stop-color="#CBD5E1"/>
+            <stop offset="75%" stop-color="#64748B"/>
+            <stop offset="100%" stop-color="#334155"/>
+          </linearGradient>
+          <linearGradient id="santaRed" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#EF4444"/>
+            <stop offset="60%" stop-color="#DC2626"/>
+            <stop offset="100%" stop-color="#7F1D1D"/>
+          </linearGradient>
+          <filter id="glowCyan" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Fond cercle carbone -->
+        <rect width="240" height="240" fill="#07080B"/>
+        <circle cx="120" cy="126" r="96" fill="url(#bgCarbon)"/>
+
+        <!-- Ciel étoilé intérieur -->
+        <g fill="#FFFFFF">
+          <circle cx="72" cy="86" r="2.2" filter="url(#glowCyan)"/>
+          <circle cx="95" cy="64" r="1.4" opacity="0.9"/>
+          <circle cx="118" cy="54" r="1.8" fill="#7DD3FC"/>
+          <circle cx="144" cy="66" r="1.3" fill="#FBBF24"/>
+          <circle cx="166" cy="82" r="2" fill="#FDA4AF"/>
+          <circle cx="84" cy="102" r="1.2" opacity="0.8"/>
+          <circle cx="152" cy="96" r="1.5" opacity="0.85"/>
+          <circle cx="182" cy="106" r="1.8" fill="#FFFFFF"/>
+        </g>
+
+        <!-- Faisceau lumineux LED RGB arc-en-ciel -->
+        <path d="M54 128 C92 112, 134 80, 182 72" stroke="url(#ledArc)" stroke-width="5.5" stroke-linecap="round" fill="none" filter="url(#glowCyan)"/>
+        <path d="M58 128 C94 113, 134 82, 180 74" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.85"/>
+
+        <!-- Anneau Chrome Argenté -->
+        <circle cx="120" cy="126" r="94" fill="none" stroke="url(#chromeRing)" stroke-width="6"/>
+
+        <!-- Neige sur le haut de l'anneau -->
+        <path d="M98 33 C124 27, 165 36, 192 64 C198 71, 193 78, 188 73 C184 68, 182 82, 179 74 C174 61, 146 41, 102 41 Z" fill="#F8FAFC" opacity="0.95"/>
+
+        <!-- Silhouette Coupé Sport Argent (Porsche Cayman) -->
+        <g transform="translate(0, 4)">
+          <!-- Reflet LED sous la voiture -->
+          <ellipse cx="122" cy="156" rx="64" ry="5" fill="url(#ledArc)" opacity="0.7" filter="url(#glowCyan)"/>
+          <!-- Carrosserie -->
+          <path d="M48 144 C50 133, 62 126, 78 123 C93 107, 118 101, 145 103 C164 105, 177 115, 188 126 C193 131, 195 138, 193 145 L182 148 L54 148 Z" fill="url(#coupeBody)" stroke="#F8FAFC" stroke-width="1"/>
+          <!-- Vitres teintées -->
+          <path d="M86 122 C99 109, 120 105, 143 107 C155 108, 164 114, 170 121 L122 123 Z" fill="#0B0F19" stroke="#94A3B8" stroke-width="1"/>
+          <!-- Phares LED Cyan lumineux -->
+          <ellipse cx="64" cy="133" rx="6" ry="3.2" transform="rotate(-14 64 133)" fill="#00E5FF" filter="url(#glowCyan)"/>
+          <circle cx="64" cy="133" r="1.8" fill="#FFFFFF"/>
+          <ellipse cx="94" cy="135" rx="5.5" ry="3" transform="rotate(-10 94 135)" fill="#00E5FF" filter="url(#glowCyan)"/>
+          <!-- Roues alliage -->
+          <circle cx="80" cy="147" r="13" fill="#090B10" stroke="#E2E8F0" stroke-width="2.5"/>
+          <circle cx="80" cy="147" r="6" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+          <circle cx="163" cy="147" r="13" fill="#090B10" stroke="#E2E8F0" stroke-width="2.5"/>
+          <circle cx="163" cy="147" r="6" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+        </g>
+
+        <!-- Bandeau sombre & Typographie Chrome SKYLED AUTO -->
+        <rect x="24" y="162" width="192" height="32" rx="6" fill="#07080B" opacity="0.92"/>
+        <text x="120" y="183" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="21" letter-spacing="2.2" fill="url(#chromeRing)">SKYLED AUTO</text>
+        <line x1="72" y1="190" x2="168" y2="190" stroke="url(#ledArc)" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- Bonnet de Noël en haut à gauche -->
+        <g transform="translate(-4, -2)">
+          <path d="M44 58 C48 26, 86 18, 108 38 L115 50 L96 48 C78 39, 58 42, 44 58 Z" fill="url(#santaRed)"/>
+          <!-- Pompon blanc -->
+          <circle cx="42" cy="64" r="9.5" fill="#F8FAFC"/>
+          <!-- Bordure fourrure blanche -->
+          <rect x="46" y="42" width="66" height="13" rx="6.5" transform="rotate(-14 79 48)" fill="#F8FAFC"/>
+        </g>
+
+        <!-- Feuilles de Houx & Baies Rouges -->
+        <g transform="translate(106, 36)">
+          <ellipse cx="8" cy="4" rx="8" ry="4" transform="rotate(-25 8 4)" fill="#15803D"/>
+          <ellipse cx="16" cy="8" rx="8" ry="4" transform="rotate(25 16 8)" fill="#166534"/>
+          <circle cx="11" cy="7" r="2.8" fill="#DC2626"/>
+          <circle cx="15" cy="5" r="2.5" fill="#EF4444"/>
+        </g>
+        <g transform="translate(108, 206)">
+          <ellipse cx="0" cy="4" rx="11" ry="4.5" transform="rotate(-20 0 4)" fill="#15803D"/>
+          <ellipse cx="22" cy="4" rx="11" ry="4.5" transform="rotate(20 22 4)" fill="#166534"/>
+          <circle cx="9" cy="4" r="3.2" fill="#DC2626"/>
+          <circle cx="14" cy="6" r="3" fill="#EF4444"/>
+        </g>
+
+        <!-- Flocons dorés autour -->
+        <g stroke="#FBBF24" stroke-width="1.5" stroke-linecap="round" opacity="0.85">
+          <path d="M196 42 v12 M190 48 h12 M192 44 l8 8 M200 44 l-8 8"/>
+          <path d="M36 138 v10 M31 143 h10 M33 140 l6 6 M39 140 l-6 6"/>
+        </g>
+      </svg>
+    `.trim();
+
+    const DEFAULT_LOGO_DATA_URI = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(EMBEDDED_XMAS_LOGO_SVG);
+
     window.addEventListener('DOMContentLoaded', () => {
+      initSnowflakes();
+      initProfileLogo();
       captureDefaultContent();
       loadSavedContent();
-      calculateEstimate();
       updateLeadsBadge();
-      setupSecretAdminTriggers();
+      setupHiddenAdminTriggers();
     });
 
-    function getAdminPin() {
-      return localStorage.getItem(STORAGE_PIN_KEY) || DEFAULT_ADMIN_PIN;
-    }
-
-    function getWeb3FormsKey() {
-      return localStorage.getItem(STORAGE_WEB3FORMS_KEY) || DEFAULT_WEB3FORMS_KEY;
-    }
-
-    /* Déclenchement secret pour le propriétaire uniquement :
-       1) Ajouter ?admin à la fin de l'URL (ex: .../skyledauto/?admin)
-       2) Ou cliquer 5 fois rapidement sur le logo SKYLED AUTO en haut à gauche */
-    function setupSecretAdminTriggers() {
-      const params = new URLSearchParams(window.location.search);
-      if (params.has('admin')) {
-        openAdminAuthModal();
+    /* Initialisation du logo :
+       1. Affiche immédiatement l'emblème de Noël haute définition intégré
+       2. Vérifie si le fichier 'logo-noel.jpg' existe sur GitHub pour le remplacer automatiquement si présent
+       3. Applique un éventuel logo personnalisé enregistré dans le Mode Édition */
+    function initProfileLogo() {
+      const savedLogo = localStorage.getItem(KEY_LOGO);
+      if (savedLogo) {
+        applyLogoSource(savedLogo);
+        return;
       }
 
-      const logoTrigger = document.getElementById('brand-logo-trigger');
-      if (logoTrigger) {
-        logoTrigger.addEventListener('click', (e) => {
-          logoClickCount++;
-          clearTimeout(logoClickTimer);
-          logoClickTimer = setTimeout(() => {
-            logoClickCount = 0;
-          }, 2500);
+      applyLogoSource(DEFAULT_LOGO_DATA_URI);
 
-          if (logoClickCount >= 5) {
+      const probe = new Image();
+      probe.onload = () => {
+        applyLogoSource('logo-noel.jpg');
+      };
+      probe.src = 'logo-noel.jpg';
+    }
+
+    function applyLogoSource(src) {
+      const navLogo = document.getElementById('nav-profile-logo');
+      const heroLogo = document.getElementById('hero-profile-logo');
+      const footerLogo = document.getElementById('footer-profile-logo');
+      const favicon = document.getElementById('site-favicon');
+
+      if (navLogo) navLogo.src = src;
+      if (heroLogo) heroLogo.src = src;
+      if (footerLogo) footerLogo.src = src;
+      if (favicon) favicon.href = src;
+    }
+
+    /* Génère des flocons de neige discrets dans la section Hero */
+    function initSnowflakes() {
+      const container = document.getElementById('snow-layer');
+      if (!container) return;
+      const flakesCount = 22;
+      for (let i = 0; i < flakesCount; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        flake.textContent = i % 3 === 0 ? '❄' : '•';
+        flake.style.left = Math.random() * 100 + '%';
+        flake.style.fontSize = (8 + Math.random() * 9) + 'px';
+        flake.style.animationDuration = (8 + Math.random() * 10) + 's';
+        flake.style.animationDelay = (-Math.random() * 12) + 's';
+        container.appendChild(flake);
+      }
+    }
+
+    /* Déclenchement secret du Mode Édition (5 clics rapides sur le logo ou ?admin dans l'URL) */
+    function setupHiddenAdminTriggers() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('admin')) {
+        openPinAuthModal();
+      }
+
+      const trigger = document.getElementById('brand-logo-trigger');
+      if (trigger) {
+        trigger.addEventListener('click', (e) => {
+          logoClicks++;
+          clearTimeout(logoClickTimer);
+          logoClickTimer = setTimeout(() => { logoClicks = 0; }, 2400);
+
+          if (logoClicks >= 5) {
             e.preventDefault();
-            logoClickCount = 0;
-            openAdminAuthModal();
+            logoClicks = 0;
+            openPinAuthModal();
           }
         });
       }
     }
 
-    function openAdminAuthModal() {
+    function getPin() {
+      return localStorage.getItem(KEY_PIN) || DEFAULT_PIN;
+    }
+
+    function openPinAuthModal() {
       if (isEditMode) return;
-      document.getElementById('admin-pin-error').classList.add('hidden');
-      document.getElementById('admin-pin-input').value = '';
-      document.getElementById('admin-auth-modal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('admin-pin-input').focus(), 80);
+      document.getElementById('pin-auth-error').classList.add('hidden');
+      document.getElementById('pin-auth-input').value = '';
+      document.getElementById('admin-pin-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('pin-auth-input').focus(), 80);
     }
 
-    function closeAdminAuthModal() {
-      document.getElementById('admin-auth-modal').classList.add('hidden');
+    function closePinAuthModal() {
+      document.getElementById('admin-pin-modal').classList.add('hidden');
     }
 
-    function verifyAdminPin(e) {
+    function submitAdminPin(e) {
       e.preventDefault();
-      const entered = document.getElementById('admin-pin-input').value.trim();
-      if (entered === getAdminPin()) {
-        closeAdminAuthModal();
+      const val = document.getElementById('pin-auth-input').value.trim();
+      if (val === getPin()) {
+        closePinAuthModal();
         enableEditMode();
       } else {
-        document.getElementById('admin-pin-error').classList.remove('hidden');
-        document.getElementById('admin-pin-input').value = '';
-        document.getElementById('admin-pin-input').focus();
+        document.getElementById('pin-auth-error').classList.remove('hidden');
+        document.getElementById('pin-auth-input').value = '';
       }
     }
 
-    function openAdminSettingsModal() {
-      document.getElementById('new-pin-input').value = '';
-      document.getElementById('web3forms-key-input').value = getWeb3FormsKey();
-      document.getElementById('admin-settings-modal').classList.remove('hidden');
+    function enableEditMode() {
+      isEditMode = true;
+      const toolbar = document.getElementById('admin-toolbar');
+      const header = document.getElementById('main-header');
+      document.body.classList.add('edit-mode-active');
+      toolbar.classList.remove('hidden');
+      header.style.top = toolbar.offsetHeight + 'px';
+      document.querySelectorAll('[data-editable]').forEach(el => el.setAttribute('contenteditable', 'true'));
+      showToast('Mode Édition Atelier activé.');
     }
 
-    function closeAdminSettingsModal() {
-      document.getElementById('admin-settings-modal').classList.add('hidden');
-    }
-
-    function saveAdminSettings(e) {
-      e.preventDefault();
-      const nextPin = document.getElementById('new-pin-input').value.trim();
-      const nextKey = document.getElementById('web3forms-key-input').value.trim();
-      if (nextPin.length >= 4) {
-        localStorage.setItem(STORAGE_PIN_KEY, nextPin);
-      }
-      if (nextKey) {
-        localStorage.setItem(STORAGE_WEB3FORMS_KEY, nextKey);
-      }
-      closeAdminSettingsModal();
-      showToast('Paramètres atelier enregistrés.');
+    function disableEditMode() {
+      isEditMode = false;
+      const toolbar = document.getElementById('admin-toolbar');
+      const header = document.getElementById('main-header');
+      document.body.classList.remove('edit-mode-active');
+      toolbar.classList.add('hidden');
+      header.style.top = '0px';
+      document.querySelectorAll('[data-editable]').forEach(el => el.removeAttribute('contenteditable'));
+      saveAllEdits(true);
+      showToast('Mode Édition verrouillé.');
     }
 
     function captureDefaultContent() {
       document.querySelectorAll('[data-editable]').forEach(el => {
-        defaultContentSnapshot[el.getAttribute('data-editable')] = el.innerHTML;
+        defaultSnapshot[el.getAttribute('data-editable')] = el.innerHTML;
       });
     }
 
     function loadSavedContent() {
       try {
-        const raw = localStorage.getItem(STORAGE_CONTENT_KEY);
+        const raw = localStorage.getItem(KEY_CONTENT);
         if (!raw) return;
-        const saved = JSON.parse(raw);
+        const parsed = JSON.parse(raw);
         document.querySelectorAll('[data-editable]').forEach(el => {
-          const key = el.getAttribute('data-editable');
-          if (saved[key] !== undefined) el.innerHTML = saved[key];
+          const k = el.getAttribute('data-editable');
+          if (parsed[k] !== undefined) el.innerHTML = parsed[k];
         });
       } catch (e) {
         console.error(e);
       }
     }
 
-    function enableEditMode() {
-      isEditMode = true;
-      const body = document.body;
-      const toolbar = document.getElementById('admin-toolbar');
-      const header = document.getElementById('main-header');
-      const editables = document.querySelectorAll('[data-editable]');
-
-      body.classList.add('edit-mode-active');
-      toolbar.classList.remove('hidden');
-      header.style.top = toolbar.offsetHeight + 'px';
-      editables.forEach(el => el.setAttribute('contenteditable', 'true'));
-      showToast('Mode Édition déverrouillé.');
-    }
-
-    function disableEditMode() {
-      isEditMode = false;
-      const body = document.body;
-      const toolbar = document.getElementById('admin-toolbar');
-      const header = document.getElementById('main-header');
-      const editables = document.querySelectorAll('[data-editable]');
-
-      body.classList.remove('edit-mode-active');
-      toolbar.classList.add('hidden');
-      header.style.top = '0px';
-      editables.forEach(el => el.removeAttribute('contenteditable'));
-      saveAllEdits(true);
-      showToast('Mode Édition verrouillé.');
-    }
-
     function saveAllEdits(silent = false) {
-      try {
-        const data = {};
-        document.querySelectorAll('[data-editable]').forEach(el => {
-          data[el.getAttribute('data-editable')] = el.innerHTML;
-        });
-        localStorage.setItem(STORAGE_CONTENT_KEY, JSON.stringify(data));
-        if (!silent) showToast('Modifications enregistrées.');
-      } catch (e) {
-        showToast('Erreur lors de la sauvegarde.');
-      }
+      const data = {};
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        data[el.getAttribute('data-editable')] = el.innerHTML;
+      });
+      localStorage.setItem(KEY_CONTENT, JSON.stringify(data));
+      if (!silent) showToast('Modifications enregistrées.');
     }
 
     function exportSiteData() {
       saveAllEdits(true);
-      const data = localStorage.getItem(STORAGE_CONTENT_KEY) || JSON.stringify(defaultContentSnapshot, null, 2);
+      const data = localStorage.getItem(KEY_CONTENT) || JSON.stringify(defaultSnapshot, null, 2);
       const blob = new Blob([data], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'skyled-auto-configuration.json';
+      a.download = 'skyledauto-sauvegarde.json';
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Sauvegarde JSON exportée.');
-    }
-
-    function importSiteData(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          localStorage.setItem(STORAGE_CONTENT_KEY, JSON.stringify(parsed));
-          loadSavedContent();
-          showToast('Configuration importée avec succès.');
-        } catch (err) {
-          showToast('Fichier JSON invalide.');
-        }
-      };
-      reader.readAsText(file);
+      showToast('Fichier JSON exporté.');
     }
 
     function resetAllEdits() {
-      localStorage.removeItem(STORAGE_CONTENT_KEY);
+      localStorage.removeItem(KEY_CONTENT);
       document.querySelectorAll('[data-editable]').forEach(el => {
-        const key = el.getAttribute('data-editable');
-        if (defaultContentSnapshot[key] !== undefined) el.innerHTML = defaultContentSnapshot[key];
+        const k = el.getAttribute('data-editable');
+        if (defaultSnapshot[k] !== undefined) el.innerHTML = defaultSnapshot[k];
       });
-      showToast('Textes d’origine restaurés.');
+      showToast('Textes et tarifs d’origine restaurés.');
+    }
+
+    /* Gestion personnalisation Logo dans Admin */
+    function openLogoModal() {
+      document.getElementById('custom-logo-url').value = localStorage.getItem(KEY_LOGO) || '';
+      document.getElementById('admin-logo-modal').classList.remove('hidden');
+    }
+
+    function closeLogoModal() {
+      document.getElementById('admin-logo-modal').classList.add('hidden');
+    }
+
+    function handleLogoFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const base64 = e.target.result;
+        document.getElementById('custom-logo-url').value = base64;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveCustomLogo(e) {
+      e.preventDefault();
+      const val = document.getElementById('custom-logo-url').value.trim();
+      if (val) {
+        localStorage.setItem(KEY_LOGO, val);
+        applyLogoSource(val);
+        showToast('Logo de profil mis à jour.');
+      }
+      closeLogoModal();
+    }
+
+    function resetCustomLogo() {
+      localStorage.removeItem(KEY_LOGO);
+      initProfileLogo();
+      closeLogoModal();
+      showToast('Emblème Noël par défaut rétabli.');
+    }
+
+    /* Modification du code PIN */
+    function openPinModal() {
+      document.getElementById('new-admin-pin').value = '';
+      document.getElementById('admin-change-pin-modal').classList.remove('hidden');
+    }
+
+    function closePinModal() {
+      document.getElementById('admin-change-pin-modal').classList.add('hidden');
+    }
+
+    function saveNewPin(e) {
+      e.preventDefault();
+      const newPin = document.getElementById('new-admin-pin').value.trim();
+      if (newPin.length >= 4) {
+        localStorage.setItem(KEY_PIN, newPin);
+        closePinModal();
+        showToast('Nouveau code PIN enregistré.');
+      }
     }
 
     function toggleMobileMenu() {
       document.getElementById('mobile-menu').classList.toggle('hidden');
     }
 
-    function preselectQuote(type) {
-      resetBookingFormView();
-      const comboToggle = document.getElementById('comboPackToggle');
-      const starSelect = document.getElementById('starlightSelect');
-      const ledSelect = document.getElementById('ledSelect');
-
-      if (type === 'pack') {
-        comboToggle.checked = true;
-      } else if (type === 'ciel') {
-        comboToggle.checked = false;
-        if (starSelect.value === '0') starSelect.value = '500';
-      } else if (type === 'led') {
-        comboToggle.checked = false;
-        if (ledSelect.value === '0') ledSelect.value = '290';
+    /* Pré-sélection d'une formule depuis la grille tarifaire */
+    function selectServiceFormula(formulaLabel) {
+      resetBookingForm();
+      const select = document.getElementById('serviceSelect');
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value === formulaLabel) {
+          select.selectedIndex = i;
+          break;
+        }
       }
-      toggleComboPack();
+      document.getElementById('devis').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('Formule sélectionnée dans le formulaire.');
     }
 
-    function toggleComboPack() {
-      const isCombo = document.getElementById('comboPackToggle').checked;
-      const indicator = document.getElementById('comboCheckIndicator');
-      const selectors = document.getElementById('individualSelectors');
-      const starSelect = document.getElementById('starlightSelect');
-      const ledSelect = document.getElementById('ledSelect');
-
-      if (isCombo) {
-        indicator.textContent = '✓';
-        indicator.classList.add('bg-champagne', 'border-champagne');
-        selectors.classList.add('opacity-40', 'pointer-events-none');
-        starSelect.disabled = true;
-        ledSelect.disabled = true;
-      } else {
-        indicator.textContent = '';
-        indicator.classList.remove('bg-champagne', 'border-champagne');
-        selectors.classList.remove('opacity-40', 'pointer-events-none');
-        starSelect.disabled = false;
-        ledSelect.disabled = false;
-      }
-      calculateEstimate();
-    }
-
-    function calculateEstimate() {
-      const isCombo = document.getElementById('comboPackToggle').checked;
-      const amountEl = document.getElementById('estimate-amount');
-      const breakdownEl = document.getElementById('estimate-breakdown');
-
-      if (isCombo) {
-        amountEl.textContent = '550.- CHF';
-        breakdownEl.textContent = 'Offre Combinée : 400 Étoiles + Pack Intégral LED';
-        return {
-          totalText: '550.- CHF',
-          configSummary: 'Offre Combinée : 400 Étoiles + Pack Intégral LED (550.- CHF)'
-        };
-      }
-
-      const starSelect = document.getElementById('starlightSelect');
-      const ledSelect = document.getElementById('ledSelect');
-      const starOpt = starSelect.options[starSelect.selectedIndex];
-      const ledOpt = ledSelect.options[ledSelect.selectedIndex];
-
-      const starPrice = parseInt(starOpt.value, 10) || 0;
-      const ledPrice = parseInt(ledOpt.value, 10) || 0;
-      const total = starPrice + ledPrice;
-
-      if (total === 0) {
-        amountEl.textContent = 'Sur devis';
-        breakdownEl.textContent = 'Sélectionnez au moins une prestation ci-dessus';
-        return {
-          totalText: 'Sur devis',
-          configSummary: 'Configuration personnalisée à définir lors de la visite conseil'
-        };
-      }
-
-      const prefix = ledPrice > 0 ? 'Dès ' : '';
-      const totalFormatted = `${prefix}${total}.- CHF`;
-      amountEl.textContent = totalFormatted;
-
-      const parts = [];
-      if (starPrice > 0) parts.push(starOpt.getAttribute('data-label'));
-      if (ledPrice > 0) parts.push(ledOpt.getAttribute('data-label'));
-      const summary = parts.join(' + ');
-      breakdownEl.textContent = summary;
-
-      return {
-        totalText: totalFormatted,
-        configSummary: summary
-      };
-    }
-
-    async function handleQuoteSubmit(e) {
+    /* Soumission du formulaire vers Web3Forms (envoi direct par e-mail) */
+    async function submitBookingForm(e) {
       e.preventDefault();
+      if (document.getElementById('botcheck').checked) return;
 
-      // Protection anti-spam honeypot
-      const botCheck = document.getElementById('botcheck');
-      if (botCheck && botCheck.checked) return;
+      const btn = document.getElementById('submit-booking-btn');
+      const errorBox = document.getElementById('form-error-box');
+      errorBox.classList.add('hidden');
 
-      const submitBtn = document.getElementById('quote-submit-btn');
-      const errorBanner = document.getElementById('quote-error-banner');
-      errorBanner.classList.add('hidden');
-      errorBanner.textContent = '';
-
-      const calc = calculateEstimate();
-      const randomNum = Math.floor(1000 + Math.random() * 9000);
-      const refCode = `#SKY-2026-${randomNum}`;
-
-      const vehicleModel = document.getElementById('vehicleInfo').value.trim();
-      const vehicleYear = document.getElementById('vehicleYear').value.trim();
-      const logisticsRadio = document.querySelector('input[name="logisticsPref"]:checked');
-      const logistics = logisticsRadio ? logisticsRadio.value : 'Prise en charge gratuite du véhicule';
-      const scheduleBase = document.getElementById('schedulePref').value;
-      const preferredDate = document.getElementById('preferredDate').value.trim();
-      const scheduleFull = preferredDate ? `${scheduleBase} (${preferredDate})` : scheduleBase;
-
-      const lead = {
+      const refNum = '#SKY-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const booking = {
         id: Date.now(),
-        ref: refCode,
-        status: 'En attente',
-        dateCreated: new Date().toLocaleString('fr-CH', { dateStyle: 'short', timeStyle: 'short' }),
-        configSummary: calc.configSummary,
-        estimate: calc.totalText,
-        vehicle: `${vehicleModel} (${vehicleYear})`,
-        country: document.getElementById('countrySelect').value,
-        city: document.getElementById('cityInput').value.trim(),
-        logistics,
-        schedule: scheduleFull,
-        clientName: document.getElementById('clientName').value.trim(),
-        clientPhone: document.getElementById('clientPhone').value.trim(),
-        clientEmail: document.getElementById('clientEmail').value.trim(),
-        notes: document.getElementById('clientNotes').value.trim()
+        ref: refNum,
+        date: new Date().toLocaleString('fr-CH', { dateStyle: 'short', timeStyle: 'short' }),
+        name: document.getElementById('clientName').value.trim(),
+        phone: document.getElementById('clientPhone').value.trim(),
+        email: document.getElementById('clientEmail').value.trim(),
+        vehicle: document.getElementById('vehicleModel').value.trim(),
+        service: document.getElementById('serviceSelect').value,
+        city: document.getElementById('clientCity').value.trim(),
+        slot: document.getElementById('preferredSlot').value,
+        message: document.getElementById('clientMessage').value.trim()
       };
 
-      const originalBtnLabel = submitBtn.textContent;
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Envoi en cours...';
+      const initialText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Envoi en cours...';
 
       try {
-        const payload = {
-          access_key: getWeb3FormsKey(),
-          subject: `Nouvelle réservation SKYLED AUTO — ${lead.ref} (${lead.clientName})`,
-          from_name: 'SKYLED AUTO — Réservation en Ligne',
-          replyto: lead.clientEmail,
-          botcheck: false,
-          Référence_Dossier: lead.ref,
-          Client: lead.clientName,
-          Téléphone_WhatsApp: lead.clientPhone,
-          Email: lead.clientEmail,
-          Véhicule: lead.vehicle,
-          Pays: lead.country,
-          Ville_Canton: lead.city,
-          Logistique: lead.logistics,
-          Créneau_Souhaité: lead.schedule,
-          Prestations_Sélectionnées: lead.configSummary,
-          Estimation_Totale: lead.estimate,
-          Notes_Client: lead.notes || 'Aucune note particulière'
-        };
-
-        const response = await fetch('https://api.web3forms.com/submit', {
+        const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json'
           },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `Nouvelle demande SKYLED AUTO - ${booking.ref}`,
+            from_name: 'SKYLED AUTO Site Web',
+            replyto: booking.email,
+            botcheck: false,
+            Référence: booking.ref,
+            Client: booking.name,
+            Téléphone_WhatsApp: booking.phone,
+            Email: booking.email,
+            Véhicule: booking.vehicle,
+            Prestation_Souhaitée: booking.service,
+            Ville_Canton: booking.city,
+            Créneau_Préféré: booking.slot,
+            Message_Options: booking.message || 'Aucune précision supplémentaire'
+          })
         });
 
-        const result = await response.json();
-
-        if (!response.ok || !result.success) {
-          throw new Error(result.message || 'Erreur lors de la transmission de la demande.');
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || 'Erreur lors de l’envoi');
         }
 
-        lastSubmittedLead = lead;
+        // Sauvegarde locale secondaire
+        const list = JSON.parse(localStorage.getItem(KEY_LEADS) || '[]');
+        list.unshift(booking);
+        localStorage.setItem(KEY_LEADS, JSON.stringify(list));
+        updateLeadsBadge();
 
-        // Sauvegarde locale secondaire sur l'appareil
-        try {
-          const existing = JSON.parse(localStorage.getItem(STORAGE_LEADS_KEY) || '[]');
-          existing.unshift(lead);
-          localStorage.setItem(STORAGE_LEADS_KEY, JSON.stringify(existing));
-          updateLeadsBadge();
-        } catch (storageErr) {
-          console.error(storageErr);
-        }
+        // Affichage de la confirmation client
+        document.getElementById('confirm-ref').textContent = booking.ref;
+        document.getElementById('confirm-summary').innerHTML = `
+          <div><span class="text-silver">Client :</span> <strong class="text-white">${booking.name}</strong> (${booking.phone} • ${booking.email})</div>
+          <div><span class="text-silver">Véhicule :</span> <strong class="text-white">${booking.vehicle}</strong></div>
+          <div><span class="text-silver">Prestation :</span> <strong class="text-ledCyan">${booking.service}</strong></div>
+          <div><span class="text-silver">Lieu &amp; Créneau :</span> <span class="text-white">${booking.city} — ${booking.slot}</span></div>
+          ${booking.message ? `<div><span class="text-silver">Options :</span> <span class="text-chrome">${booking.message}</span></div>` : ''}
+        `;
 
-        // Affichage du récapitulatif de confirmation au client
-        document.getElementById('booking-ref-display').textContent = lead.ref;
-        document.getElementById('receipt-date').textContent = `Émis le ${lead.dateCreated}`;
-        document.getElementById('receipt-client').textContent = lead.clientName;
-        document.getElementById('receipt-contact').textContent = `${lead.clientPhone} • ${lead.clientEmail}`;
-        document.getElementById('receipt-vehicle').textContent = lead.vehicle;
-        document.getElementById('receipt-location').textContent = `${lead.city} (${lead.country})`;
-        document.getElementById('receipt-logistics').textContent = lead.logistics;
-        document.getElementById('receipt-schedule').textContent = lead.schedule;
-        document.getElementById('receipt-config').textContent = lead.configSummary;
-        document.getElementById('receipt-notes').textContent = lead.notes ? `Note client : ${lead.notes}` : '';
-        document.getElementById('receipt-total').textContent = lead.estimate;
+        const waText = encodeURIComponent(
+          `Bonjour SKYLED AUTO, je viens de valider ma demande ${booking.ref} sur le site :\n` +
+          `• Véhicule : ${booking.vehicle}\n` +
+          `• Prestation : ${booking.service}\n` +
+          `• Ville : ${booking.city} (${booking.slot})`
+        );
+        document.getElementById('whatsapp-share-btn').href = `https://wa.me/?text=${waText}`;
 
-        document.getElementById('quote-form').classList.add('hidden');
-        document.getElementById('direct-confirmation-panel').classList.remove('hidden');
+        document.getElementById('booking-form').classList.add('hidden');
+        document.getElementById('confirmation-view').classList.remove('hidden');
         document.getElementById('devis').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        showToast(`Demande ${lead.ref} envoyée à l'atelier.`);
+        showToast(`Demande ${booking.ref} envoyée !`);
       } catch (err) {
-        errorBanner.textContent = "Impossible d'envoyer la demande pour le moment. Vérifiez votre connexion internet et réessayez.";
-        errorBanner.classList.remove('hidden');
-        showToast('Échec de l’envoi. Veuillez réessayer.');
+        errorBox.textContent = "L'envoi n'a pas pu aboutir. Vérifiez votre connexion internet et réessayez.";
+        errorBox.classList.remove('hidden');
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalBtnLabel;
+        btn.disabled = false;
+        btn.textContent = initialText;
       }
     }
 
-    function resetBookingFormView() {
-      document.getElementById('quote-form').reset();
-      document.getElementById('quote-error-banner').classList.add('hidden');
-      document.getElementById('comboPackToggle').checked = false;
-      toggleComboPack();
-      document.getElementById('direct-confirmation-panel').classList.add('hidden');
-      document.getElementById('quote-form').classList.remove('hidden');
+    function resetBookingForm() {
+      document.getElementById('booking-form').reset();
+      document.getElementById('form-error-box').classList.add('hidden');
+      document.getElementById('confirmation-view').classList.add('hidden');
+      document.getElementById('booking-form').classList.remove('hidden');
     }
 
-    function printBookingReceipt() {
-      if (!lastSubmittedLead) return;
-      const l = lastSubmittedLead;
-      const printWin = window.open('', '_blank', 'width=760,height=820');
-      if (!printWin) {
-        window.print();
-        return;
-      }
-      printWin.document.write(`
-        <!DOCTYPE html>
-        <html lang="fr">
-        <head>
-          <meta charset="UTF-8" />
-          <title>Récapitulatif ${l.ref} — SKYLED AUTO</title>
-          <style>
-            body { font-family: Arial, sans-serif; color: #111; padding: 40px; line-height: 1.5; }
-            .header { border-bottom: 2px solid #C8B288; padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; }
-            .brand { font-size: 20px; font-weight: bold; letter-spacing: 3px; }
-            .ref { font-family: monospace; font-size: 14px; background: #f4f1ea; padding: 6px 12px; border-radius: 4px; }
-            .row { margin-bottom: 10px; }
-            .label { font-size: 11px; text-transform: uppercase; color: #666; display: block; }
-            .box { background: #f9f9fb; border: 1px solid #e2e2e8; padding: 16px; border-radius: 6px; margin-top: 20px; }
-            .total { font-size: 20px; font-weight: bold; margin-top: 16px; text-align: right; }
-          </style>
-        </head>
-        <body>
-          <div class="header">
-            <div>
-              <div class="brand">SKYLED AUTO</div>
-              <div style="font-size:12px;color:#555;">Atelier Sur-Mesure • Ciels Étoilés & Éclairage LED • Suisse & France</div>
-            </div>
-            <div class="ref">${l.ref}</div>
-          </div>
-          <div class="row"><span class="label">Date de demande</span>${l.dateCreated}</div>
-          <div class="row"><span class="label">Client</span>${l.clientName} — ${l.clientPhone} (${l.clientEmail})</div>
-          <div class="row"><span class="label">Véhicule</span>${l.vehicle}</div>
-          <div class="row"><span class="label">Localisation</span>${l.city} (${l.country})</div>
-          <div class="row"><span class="label">Logistique</span>${l.logistics}</div>
-          <div class="row"><span class="label">Créneau souhaité</span>${l.schedule}</div>
-          <div class="box">
-            <span class="label">Prestations sélectionnées</span>
-            <strong>${l.configSummary}</strong>
-            ${l.notes ? `<p style="font-size:12px;color:#444;margin-top:8px;">Notes : ${l.notes}</p>` : ''}
-            <div class="total">Estimation : ${l.estimate}</div>
-          </div>
-          <p style="font-size:11px;color:#666;margin-top:24px;">Devis & visite conseil gratuits • Garantie 1 an (conditions applicables).</p>
-        </body>
-        </html>
-      `);
-      printWin.document.close();
-      printWin.focus();
-      printWin.print();
-    }
-
+    /* Gestion des demandes locales en Mode Édition */
     function updateLeadsBadge() {
-      const leads = JSON.parse(localStorage.getItem(STORAGE_LEADS_KEY) || '[]');
+      const list = JSON.parse(localStorage.getItem(KEY_LEADS) || '[]');
       const badge = document.getElementById('leads-badge');
-      if (badge) badge.textContent = leads.length;
-    }
-
-    function getStatusBadgeClass(status) {
-      if (status === 'Confirmée') return 'bg-emerald-950/80 border-emerald-500/40 text-emerald-300';
-      if (status === 'Terminée') return 'bg-neutral-800 border-white/15 text-neutral-300';
-      return 'bg-champagne/15 border-champagne/40 text-champagne';
+      if (badge) badge.textContent = list.length;
     }
 
     function openLeadsModal() {
-      const container = document.getElementById('leads-list-container');
-      const leads = JSON.parse(localStorage.getItem(STORAGE_LEADS_KEY) || '[]');
+      const container = document.getElementById('leads-list');
+      const list = JSON.parse(localStorage.getItem(KEY_LEADS) || '[]');
 
-      if (leads.length === 0) {
-        container.innerHTML = '<p class="text-center text-muted text-sm py-10">Aucune réservation enregistrée sur cet appareil. Les demandes clients arrivent directement dans votre boîte e-mail.</p>';
+      if (list.length === 0) {
+        container.innerHTML = '<p class="text-center text-silver text-sm py-8">Aucune demande enregistrée sur cet appareil. Toutes les demandes de vos clients arrivent directement sur votre adresse e-mail.</p>';
       } else {
-        container.innerHTML = leads.map(l => `
-          <div class="p-5 rounded-xl bg-obsidian border border-white/10 space-y-3 text-xs sm:text-sm">
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-2.5 border-b border-white/[0.07]">
-              <div class="flex flex-wrap items-center gap-2.5">
-                <span class="font-mono text-xs font-semibold text-champagne">${l.ref || '#SKY-2026'}</span>
-                <span class="font-semibold text-white">${l.clientName}</span>
-                <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-medium ${getStatusBadgeClass(l.status || 'En attente')}">${l.status || 'En attente'}</span>
+        container.innerHTML = list.map(item => `
+          <div class="p-4 rounded-xl bg-carbon border border-white/10 space-y-2 text-xs sm:text-sm">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/[0.07]">
+              <div>
+                <span class="font-mono font-bold text-ledCyan">${item.ref}</span>
+                <span class="font-bold text-white ml-2">${item.name}</span>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-xs text-muted">${l.dateCreated}</span>
-                <select onchange="updateLeadStatus(${l.id}, this.value)" aria-label="Changer le statut" class="px-2.5 py-1 rounded-lg bg-charcoal border border-white/15 text-xs text-aluminum focus:outline-none focus:border-champagne">
-                  <option value="En attente" ${(l.status || 'En attente') === 'En attente' ? 'selected' : ''}>En attente</option>
-                  <option value="Confirmée" ${l.status === 'Confirmée' ? 'selected' : ''}>Confirmée</option>
-                  <option value="Terminée" ${l.status === 'Terminée' ? 'selected' : ''}>Terminée</option>
-                </select>
-                <button onclick="deleteLead(${l.id})" title="Supprimer cette demande" class="p-1.5 rounded-lg bg-rose-950/40 hover:bg-rose-900/60 border border-rose-500/30 text-rose-300 text-xs">
-                  ✕
-                </button>
+                <span class="text-xs text-silver">${item.date}</span>
+                <button onclick="deleteSingleLead(${item.id})" class="px-2 py-1 rounded bg-rose-950/60 border border-rose-500/30 text-rose-300 text-xs">✕</button>
               </div>
             </div>
-
-            <div class="grid sm:grid-cols-2 gap-2 text-xs">
-              <div class="text-aluminum"><strong class="text-muted font-normal">Contact :</strong> ${l.clientPhone || ''} ${l.clientEmail ? `• ${l.clientEmail}` : ''}</div>
-              <div class="text-aluminum"><strong class="text-muted font-normal">Véhicule :</strong> ${l.vehicle}</div>
-              <div class="text-aluminum"><strong class="text-muted font-normal">Lieu :</strong> ${l.city} (${l.country})</div>
-              <div class="text-aluminum"><strong class="text-muted font-normal">Logistique :</strong> ${l.logistics || ''}</div>
-              <div class="sm:col-span-2 text-aluminum"><strong class="text-muted font-normal">Créneau :</strong> ${l.schedule}</div>
-            </div>
-
-            <div class="pt-2 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2">
-              <div class="text-xs text-white font-medium">${l.configSummary || ''}</div>
-              <div class="font-serif text-lg font-semibold text-champagne">${l.estimate}</div>
-            </div>
-            ${l.notes ? `<div class="text-xs text-muted italic">Notes : ${l.notes}</div>` : ''}
+            <div class="text-xs text-chrome"><strong>Contact :</strong> ${item.phone} • ${item.email}</div>
+            <div class="text-xs text-chrome"><strong>Véhicule :</strong> ${item.vehicle} — ${item.city} (${item.slot})</div>
+            <div class="text-xs text-ledCyan font-semibold">${item.service}</div>
+            ${item.message ? `<div class="text-xs text-silver italic">Note : ${item.message}</div>` : ''}
           </div>
         `).join('');
       }
       document.getElementById('leads-modal').classList.remove('hidden');
     }
 
-    function updateLeadStatus(id, newStatus) {
-      try {
-        const leads = JSON.parse(localStorage.getItem(STORAGE_LEADS_KEY) || '[]');
-        const updated = leads.map(l => l.id === id ? { ...l, status: newStatus } : l);
-        localStorage.setItem(STORAGE_LEADS_KEY, JSON.stringify(updated));
-        openLeadsModal();
-        showToast(`Statut mis à jour : ${newStatus}`);
-      } catch (e) {
-        console.error(e);
-      }
-    }
-
-    function deleteLead(id) {
-      try {
-        const leads = JSON.parse(localStorage.getItem(STORAGE_LEADS_KEY) || '[]');
-        const filtered = leads.filter(l => l.id !== id);
-        localStorage.setItem(STORAGE_LEADS_KEY, JSON.stringify(filtered));
-        updateLeadsBadge();
-        openLeadsModal();
-        showToast('Demande supprimée.');
-      } catch (e) {
-        console.error(e);
-      }
-    }
-
     function closeLeadsModal() {
       document.getElementById('leads-modal').classList.add('hidden');
     }
 
-    function clearAllLeads() {
-      localStorage.setItem(STORAGE_LEADS_KEY, JSON.stringify([]));
+    function deleteSingleLead(id) {
+      const list = JSON.parse(localStorage.getItem(KEY_LEADS) || '[]').filter(x => x.id !== id);
+      localStorage.setItem(KEY_LEADS, JSON.stringify(list));
+      updateLeadsBadge();
+      openLeadsModal();
+    }
+
+    function clearLocalLeads() {
+      localStorage.setItem(KEY_LEADS, JSON.stringify([]));
       updateLeadsBadge();
       openLeadsModal();
       showToast('Historique local vidé.');
     }
 
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.remove('hidden');
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 3200);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
     }
   </script>
 </body>
